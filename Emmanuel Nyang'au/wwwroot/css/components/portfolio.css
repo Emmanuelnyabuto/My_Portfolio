@@ -1,0 +1,273 @@
+/* Portfolio Section Styles */
+.portfolio-section {
+    @apply py-20 bg-gradient-to-br from-gray-50 to-gray-100;
+}
+
+.portfolio-header {
+    @apply text-center mb-16;
+}
+
+.portfolio-title {
+    @apply text-4xl lg:text-5xl font-bold text-gray-900 mb-6;
+    background: linear-gradient(135deg, #1f2937 0%, #4f46e5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.portfolio-subtitle {
+    @apply text-xl text-gray-600 max-w-2xl mx-auto;
+}
+
+/* Filter Tabs */
+.portfolio-filters {
+    @apply flex flex-wrap justify-center gap-4 mb-12;
+}
+
+.portfolio-filter {
+    @apply px-6 py-3 rounded-full border-2 border-gray-300 text-gray-700 bg-white;
+    @apply hover:border-blue-500 hover:text-blue-600 transition-all duration-300;
+    @apply focus:outline-none focus:ring-2 focus:ring-blue-300 cursor-pointer;
+}
+
+    .portfolio-filter.active {
+        @apply bg-gradient-to-r from-blue-600 to-purple-600 text-white border-transparent;
+        @apply shadow-lg transform -translate-y-1;
+    }
+
+/* Portfolio Grid */
+.portfolio-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto px-4;
+}
+
+.portfolio-item {
+    @apply group relative bg-white rounded-2xl overflow-hidden shadow-lg;
+    @apply hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-500;
+    @apply opacity-0 translate-y-8;
+    animation: slideInUp 0.6s ease-out forwards;
+}
+
+    .portfolio-item:nth-child(2) {
+        animation-delay: 0.1s;
+    }
+
+    .portfolio-item:nth-child(3) {
+        animation-delay: 0.2s;
+    }
+
+    .portfolio-item:nth-child(4) {
+        animation-delay: 0.3s;
+    }
+
+    .portfolio-item:nth-child(5) {
+        animation-delay: 0.4s;
+    }
+
+    .portfolio-item:nth-child(6) {
+        animation-delay: 0.5s;
+    }
+
+.portfolio-image-container {
+    @apply relative overflow-hidden aspect-video;
+}
+
+.portfolio-image {
+    @apply w-full h-full object-cover transition-transform duration-500;
+    @apply group-hover:scale-110;
+}
+
+.portfolio-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent;
+    @apply opacity-0 group-hover:opacity-100 transition-opacity duration-300;
+}
+
+.portfolio-actions {
+    @apply absolute inset-0 flex items-center justify-center gap-4;
+    @apply opacity-0 group-hover:opacity-100 transition-all duration-300;
+    @apply transform translate-y-4 group-hover:translate-y-0;
+}
+
+.portfolio-action-btn {
+    @apply w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center;
+    @apply text-white hover:bg-white hover:text-gray-900 transition-all duration-300;
+    @apply transform hover:scale-110;
+}
+
+/* Portfolio Content */
+.portfolio-content {
+    @apply p-6;
+}
+
+.portfolio-category {
+    @apply inline-block px-3 py-1 bg-blue-100 text-blue-800 text-sm font-medium rounded-full mb-3;
+}
+
+.portfolio-name {
+    @apply text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors;
+}
+
+.portfolio-description {
+    @apply text-gray-600 text-sm leading-relaxed mb-4;
+}
+
+.portfolio-tech-stack {
+    @apply flex flex-wrap gap-2 mb-4;
+}
+
+.portfolio-tech {
+    @apply px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-md;
+}
+
+.portfolio-meta {
+    @apply flex items-center justify-between text-sm text-gray-500;
+}
+
+.portfolio-date {
+    @apply flex items-center gap-1;
+}
+
+.portfolio-link {
+    @apply text-blue-600 hover:text-blue-800 font-medium flex items-center gap-1;
+    @apply transition-colors duration-200;
+}
+
+/* Featured Project Styles */
+.portfolio-featured {
+    @apply col-span-full mb-8;
+}
+
+    .portfolio-featured .portfolio-item {
+        @apply md:flex md:items-center bg-gradient-to-r from-blue-50 to-purple-50;
+    }
+
+    .portfolio-featured .portfolio-image-container {
+        @apply md:w-1/2 aspect-video md:aspect-auto md:h-80;
+    }
+
+    .portfolio-featured .portfolio-content {
+        @apply md:w-1/2 md:p-12;
+    }
+
+    .portfolio-featured .portfolio-name {
+        @apply text-2xl lg:text-3xl;
+    }
+
+    .portfolio-featured .portfolio-description {
+        @apply text-base;
+    }
+
+/* Load More Button */
+.portfolio-load-more {
+    @apply text-center mt-12;
+}
+
+.portfolio-load-btn {
+    @apply px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full;
+    @apply hover:from-blue-700 hover:to-purple-700 transform hover:-translate-y-1 transition-all duration-300;
+    @apply shadow-lg hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-300;
+}
+
+/* Empty State */
+.portfolio-empty {
+    @apply col-span-full text-center py-20;
+}
+
+.portfolio-empty-message {
+    @apply text-xl text-gray-500 mb-4;
+}
+
+.portfolio-empty-action {
+    @apply text-blue-600 hover:text-blue-800 font-medium;
+}
+
+/* Masonry Layout (Alternative) */
+.portfolio-masonry {
+    @apply columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8;
+}
+
+    .portfolio-masonry .portfolio-item {
+        @apply break-inside-avoid mb-8;
+    }
+
+/* Detail View Styles */
+.portfolio-detail-hero {
+    @apply relative h-96 bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center;
+}
+
+.portfolio-detail-content {
+    @apply max-w-4xl mx-auto px-4 py-16;
+}
+
+.portfolio-detail-gallery {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-6 mb-12;
+}
+
+.portfolio-detail-image {
+    @apply rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .portfolio-grid {
+        @apply grid-cols-1 gap-6;
+    }
+
+    .portfolio-filters {
+        @apply flex-col items-center gap-2;
+    }
+
+    .portfolio-filter {
+        @apply w-full max-w-xs text-center;
+    }
+}
+
+/* Animations */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Filter Animation */
+.portfolio-item.filter-out {
+    @apply opacity-0 scale-95 pointer-events-none;
+    transition: all 0.3s ease-out;
+}
+
+.portfolio-item.filter-in {
+    @apply opacity-100 scale-100;
+    transition: all 0.3s ease-out;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .portfolio-section {
+        @apply from-gray-900 to-gray-800;
+    }
+
+    .portfolio-title {
+        @apply text-white;
+        background: linear-gradient(135deg, #ffffff 0%, #3b82f6 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .portfolio-item {
+        @apply bg-gray-800;
+    }
+
+    .portfolio-name {
+        @apply text-white;
+    }
+
+    .portfolio-description {
+        @apply text-gray-300;
+    }
+}

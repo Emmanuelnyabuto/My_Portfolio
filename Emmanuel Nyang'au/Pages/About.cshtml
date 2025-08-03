@@ -1,0 +1,459 @@
+﻿@page
+@model PortfolioSite.Pages.AboutModel
+@{
+    ViewData["Title"] = "About - Creative Director & Digital Strategist";
+    ViewData["Description"] = "Learn about my journey as a creative professional, my approach to design and development, and the experience I bring to every project.";
+    ViewData["Keywords"] = "about, creative director, video producer, web developer, designer, experience, background";
+    ViewData["CurrentPage"] = "About";
+    ViewData["OgImage"] = "/images/about/og-about.jpg";
+}
+
+@section Head {
+    <link href="~/css/components/about.css" rel="stylesheet" asp-append-version="true" />
+
+    <!-- Person structured data -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "@Model.PersonalInfo.FullName",
+            "jobTitle": "@Model.PersonalInfo.Title",
+            "description": "@Model.PersonalInfo.Bio",
+            "image": "@Model.PersonalInfo.ProfileImage",
+            "url": "https://yoursite.com/About",
+            "sameAs": @Html.Raw(Json.Serialize(Model.PersonalInfo.SocialLinks.Values.Where(v => !string.IsNullOrEmpty(v)).ToList())),
+            "knowsAbout": @Html.Raw(Json.Serialize(Model.Skills.SelectMany(s => s.Items).Select(i => i.Name).ToList())),
+            "alumniOf": @Html.Raw(Json.Serialize(Model.Education.Select(e => e.Institution).ToList())),
+            "worksFor": {
+                "@type": "Organization",
+                "name": "Freelance Creative Professional"
+            },
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "@Model.PersonalInfo.Location"
+            }
+        }
+    </script>
+}
+
+<!-- About Hero Section -->
+<section class="pt-24 pb-16 bg-gradient-to-br from-gray-50 to-blue-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+            <!-- Content -->
+            <div class="order-2 lg:order-1">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                    Hello, I'm <span class="gradient-text">@Model.PersonalInfo.FirstName</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                    @Model.PersonalInfo.Tagline
+                </p>
+                <p class="text-lg text-gray-700 mb-8 leading-relaxed">
+                    @Model.PersonalInfo.Bio
+                </p>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-blue-600">@Model.Stats.YearsExperience+</div>
+                        <div class="text-sm text-gray-600">Years Experience</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-green-600">@Model.Stats.ProjectsCompleted</div>
+                        <div class="text-sm text-gray-600">Projects</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-purple-600">@Model.Stats.HappyClients</div>
+                        <div class="text-sm text-gray-600">Happy Clients</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-orange-600">@Model.Awards.Count</div>
+                        <div class="text-sm text-gray-600">Awards</div>
+                    </div>
+                </div>
+
+                <!-- CTAs -->
+                <div class="flex flex-wrap gap-4">
+                    <a href="/Contact"
+                       class="btn-primary px-6 py-3 inline-flex items-center"
+                       data-analytics="about-contact-click">
+                        Let's Work Together
+                        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </a>
+                    <a href="/downloads/resume.pdf"
+                       target="_blank"
+                       class="btn-secondary px-6 py-3 inline-flex items-center"
+                       data-analytics="resume-download-click">
+                        Download Resume
+                        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-4-4m4 4l4-4m-6 0a8 8 0 108 0" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Profile Image -->
+            <div class="order-1 lg:order-2">
+                <div class="relative">
+                    <div class="aspect-square rounded-2xl overflow-hidden bg-gray-200 shadow-2xl">
+                        <img src="@Model.PersonalInfo.ProfileImage"
+                             alt="@Model.PersonalInfo.FullName"
+                             class="w-full h-full object-cover" />
+                    </div>
+
+                    <!-- Floating Elements -->
+                    <div class="absolute -top-4 -right-4 bg-blue-500 text-white p-4 rounded-xl shadow-lg">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+
+                    <div class="absolute -bottom-4 -left-4 bg-green-500 text-white p-4 rounded-xl shadow-lg">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- My Story Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">My Story</h2>
+            <p class="text-xl text-gray-600">The journey that shaped my creative approach</p>
+        </div>
+
+        <div class="prose prose-lg max-w-none text-gray-700">
+            @foreach (var paragraph in Model.Story.Split('\n', StringSplitOptions.RemoveEmptyEntries))
+            {
+                <p class="mb-6 leading-relaxed">@paragraph</p>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Skills & Expertise Section -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Skills & Expertise</h2>
+            <p class="text-xl text-gray-600">Tools and technologies I use to create exceptional work</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            @foreach (var skillCategory in Model.Skills)
+            {
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6">
+                        @Html.Raw(skillCategory.Icon)
+                    </div>
+
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">@skillCategory.CategoryName</h3>
+
+                    <div class="space-y-3">
+                        @foreach (var skill in skillCategory.Items)
+                        {
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-700 font-medium">@skill.Name</span>
+                                <div class="flex items-center">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <svg class="w-4 h-4 @(i <= skill.Level ? "text-yellow-400" : "text-gray-300")"
+                                             fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                        </svg>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Experience Timeline -->
+<section class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Professional Journey</h2>
+            <p class="text-xl text-gray-600">Key milestones and experiences that define my career</p>
+        </div>
+
+        <div class="relative">
+            <!-- Timeline Line -->
+            <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-blue-200"></div>
+
+            <div class="space-y-12">
+                @foreach (var (experience, index) in Model.Experience.Select((exp, i) => (exp, i)))
+                {
+                    <div class="relative flex items-start">
+                        <!-- Timeline Dot -->
+                        <div class="absolute left-6 w-4 h-4 bg-blue-600 rounded-full border-4 border-white shadow-sm"></div>
+
+                        <!-- Content -->
+                        <div class="ml-20 bg-gray-50 rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex flex-wrap items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900">@experience.Position</h3>
+                                    <p class="text-lg text-blue-600 font-medium">@experience.Company</p>
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    @experience.StartDate.ToString("MMM yyyy") -
+                                    @(experience.EndDate?.ToString("MMM yyyy") ?? "Present")
+                                </div>
+                            </div>
+
+                            <p class="text-gray-700 mb-4 leading-relaxed">@experience.Description</p>
+
+                            @if (experience.Achievements.Any())
+                            {
+                                <ul class="space-y-2">
+                                    @foreach (var achievement in experience.Achievements)
+                                    {
+                                        <li class="flex items-start">
+                                            <svg class="w-4 h-4 text-green-500 mt-1 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                            </svg>
+                                            <span class="text-sm text-gray-600">@achievement</span>
+                                        </li>
+                                    }
+                                </ul>
+                            }
+
+                            @if (experience.Technologies.Any())
+                            {
+                                <div class="flex flex-wrap gap-2 mt-4">
+                                    @foreach (var tech in experience.Technologies)
+                                    {
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                            @tech
+                                        </span>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Education & Certifications -->
+@if (Model.Education.Any() || Model.Certifications.Any())
+{
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Education & Certifications</h2>
+                <p class="text-xl text-gray-600">Continuous learning and professional development</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+
+                <!-- Education -->
+                @if (Model.Education.Any())
+                {
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-8 text-center">Education</h3>
+                        <div class="space-y-6">
+                            @foreach (var edu in Model.Education)
+                            {
+                                <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100">
+                                    <h4 class="text-lg font-bold text-gray-900 mb-2">@edu.Degree</h4>
+                                    <p class="text-blue-600 font-medium mb-2">@edu.Institution</p>
+                                    <p class="text-sm text-gray-500 mb-3">@edu.Year</p>
+                                    @if (!string.IsNullOrEmpty(edu.Description))
+                                    {
+                                        <p class="text-sm text-gray-600">@edu.Description</p>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <!-- Certifications -->
+                @if (Model.Certifications.Any())
+                {
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-8 text-center">Certifications</h3>
+                        <div class="space-y-6">
+                            @foreach (var cert in Model.Certifications)
+                            {
+                                <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100">
+                                    <div class="flex items-start justify-between">
+                                        <div class="flex-1">
+                                            <h4 class="text-lg font-bold text-gray-900 mb-2">@cert.Name</h4>
+                                            <p class="text-blue-600 font-medium mb-2">@cert.Issuer</p>
+                                            <p class="text-sm text-gray-500">
+                                                Issued: @cert.IssueDate.ToString("MMM yyyy")
+                                                @if (cert.ExpiryDate.HasValue)
+                                                {
+                                                    <span> • Expires: @cert.ExpiryDate.Value.ToString("MMM yyyy")</span>
+                                                }
+                                            </p>
+                                        </div>
+                                        @if (!string.IsNullOrEmpty(cert.CredentialUrl))
+                                        {
+                                            <a href="@cert.CredentialUrl"
+                                               target="_blank"
+                                               class="text-blue-600 hover:text-blue-700 transition-colors"
+                                               data-analytics="certification-view-click">
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                                </svg>
+                                            </a>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Awards & Recognition -->
+@if (Model.Awards.Any())
+{
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Awards & Recognition</h2>
+                <p class="text-xl text-gray-600">Recognition for excellence in creative work</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                @foreach (var award in Model.Awards)
+                {
+                    <div class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-lg p-6 border border-yellow-200 hover:shadow-md transition-shadow">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <svg class="w-6 h-6 text-yellow-900" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-900 mb-2">@award.Title</h3>
+                                <p class="text-yellow-800 font-medium mb-2">@award.Organization</p>
+                                <p class="text-sm text-gray-600 mb-2">@award.Year</p>
+                                @if (!string.IsNullOrEmpty(award.Description))
+                                {
+                                    <p class="text-sm text-gray-700">@award.Description</p>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Personal Interests -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Beyond Work</h2>
+            <p class="text-xl text-gray-600">What inspires and motivates me outside of professional projects</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            @foreach (var interest in Model.PersonalInterests)
+            {
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        @Html.Raw(interest.Icon)
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">@interest.Title</h3>
+                    <p class="text-gray-600 leading-relaxed">@interest.Description</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA Section -->
+<section class="py-20 bg-gradient-to-r from-blue-600 to-blue-800">
+    <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+            Let's Create Something Amazing Together
+        </h2>
+        <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+            I'm passionate about helping businesses and individuals bring their visions to life through creative storytelling and innovative solutions.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/Contact"
+               class="btn-primary bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 text-lg"
+               data-analytics="about-final-cta-contact">
+                Start a Conversation
+            </a>
+            <a href="/Work"
+               class="btn-secondary border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 text-lg"
+               data-analytics="about-final-cta-portfolio">
+                Explore My Work
+            </a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Track page view
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'page_view', {
+                    page_title: 'About',
+                    page_location: window.location.href,
+                    custom_parameter: 'about_page'
+                });
+            }
+
+            // Track all analytics-enabled clicks
+            document.querySelectorAll('[data-analytics]').forEach(element => {
+                element.addEventListener('click', function() {
+                    const action = this.getAttribute('data-analytics');
+
+                    if (typeof gtag !== 'undefined') {
+                        gtag('event', 'click', {
+                            event_category: 'about',
+                            event_label: action
+                        });
+                    }
+                });
+            });
+
+            // Animate timeline items on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const timelineObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in-up');
+                        timelineObserver.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe timeline items
+            document.querySelectorAll('.relative.flex.items-start').forEach(item => {
+                timelineObserver.observe(item);
+            });
+        });
+    </script>
+}

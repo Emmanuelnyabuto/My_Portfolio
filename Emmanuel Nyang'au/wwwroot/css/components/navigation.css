@@ -1,0 +1,401 @@
+/* Navigation Styles */
+.navbar {
+    @apply fixed top-0 left-0 right-0 z-50 transition-all duration-300;
+}
+
+    .navbar.scrolled {
+        @apply bg-white/95 backdrop-blur-lg shadow-lg;
+    }
+
+    .navbar.transparent {
+        @apply bg-transparent;
+    }
+
+.navbar-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.navbar-content {
+    @apply flex items-center justify-between h-16 lg:h-20;
+}
+
+/* Logo */
+.navbar-logo {
+    @apply flex items-center space-x-3;
+}
+
+.navbar-logo-image {
+    @apply h-8 lg:h-10 w-auto;
+}
+
+.navbar-logo-text {
+    @apply text-xl lg:text-2xl font-bold;
+    @apply text-white navbar.scrolled:text-gray-900;
+    transition: color 0.3s ease;
+}
+
+.navbar.scrolled .navbar-logo-text {
+    @apply text-gray-900;
+}
+
+/* Desktop Navigation */
+.navbar-nav {
+    @apply hidden lg:flex items-center space-x-8;
+}
+
+.navbar-nav-item {
+    @apply relative;
+}
+
+.navbar-nav-link {
+    @apply text-white font-medium px-3 py-2 rounded-lg transition-all duration-300;
+    @apply hover:text-blue-300 hover:bg-white/10;
+}
+
+.navbar.scrolled .navbar-nav-link {
+    @apply text-gray-700 hover:text-blue-600 hover:bg-gray-100;
+}
+
+.navbar-nav-link.active {
+    @apply text-blue-300 bg-white/10;
+}
+
+.navbar.scrolled .navbar-nav-link.active {
+    @apply text-blue-600 bg-blue-50;
+}
+
+/* Navigation Underline Effect */
+.navbar-nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-current transition-all duration-300;
+}
+
+.navbar-nav-link:hover::after,
+.navbar-nav-link.active::after {
+    @apply w-full;
+}
+
+/* CTA Button */
+.navbar-cta {
+    @apply hidden lg:block;
+}
+
+.navbar-cta-btn {
+    @apply px-6 py-2.5 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full;
+    @apply hover:from-blue-700 hover:to-purple-700 transform hover:-translate-y-0.5 transition-all duration-300;
+    @apply shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-blue-300;
+}
+
+.navbar.scrolled .navbar-cta-btn {
+    @apply shadow-md;
+}
+
+/* Mobile Menu Button */
+.navbar-mobile-btn {
+    @apply lg:hidden flex items-center justify-center w-10 h-10 rounded-lg;
+    @apply text-white hover:bg-white/10 transition-colors duration-200;
+}
+
+.navbar.scrolled .navbar-mobile-btn {
+    @apply text-gray-700 hover:bg-gray-100;
+}
+
+.navbar-mobile-icon {
+    @apply w-6 h-6 transition-transform duration-300;
+}
+
+.navbar-mobile-btn.open .navbar-mobile-icon {
+    @apply transform rotate-90;
+}
+
+/* Mobile Menu */
+.navbar-mobile-menu {
+    @apply lg:hidden absolute top-full left-0 right-0 bg-white/95 backdrop-blur-lg shadow-xl;
+    @apply transform -translate-y-2 opacity-0 invisible transition-all duration-300;
+}
+
+    .navbar-mobile-menu.open {
+        @apply transform translate-y-0 opacity-100 visible;
+    }
+
+.navbar-mobile-nav {
+    @apply flex flex-col py-4;
+}
+
+.navbar-mobile-link {
+    @apply px-6 py-3 text-gray-700 font-medium border-l-4 border-transparent;
+    @apply hover:border-blue-600 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200;
+}
+
+    .navbar-mobile-link.active {
+        @apply border-blue-600 bg-blue-50 text-blue-600;
+    }
+
+.navbar-mobile-cta {
+    @apply px-6 py-4 border-t border-gray-200;
+}
+
+.navbar-mobile-cta-btn {
+    @apply w-full px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg;
+    @apply hover:from-blue-700 hover:to-purple-700 transform hover:-translate-y-0.5 transition-all duration-300;
+    @apply shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-blue-300;
+}
+
+/* Dropdown Menus */
+.navbar-dropdown {
+    @apply relative;
+}
+
+.navbar-dropdown-menu {
+    @apply absolute top-full left-0 mt-2 w-64 bg-white/95 backdrop-blur-lg rounded-xl shadow-xl;
+    @apply transform -translate-y-2 opacity-0 invisible transition-all duration-300;
+    @apply border border-gray-200/50;
+}
+
+.navbar-dropdown:hover .navbar-dropdown-menu {
+    @apply transform translate-y-0 opacity-100 visible;
+}
+
+.navbar-dropdown-item {
+    @apply block px-6 py-3 text-gray-700 hover:bg-gray-50 hover:text-blue-600;
+    @apply transition-colors duration-200 first:rounded-t-xl last:rounded-b-xl;
+}
+
+.navbar-dropdown-divider {
+    @apply border-t border-gray-200 my-2;
+}
+
+/* Breadcrumb Navigation */
+.navbar-breadcrumb {
+    @apply bg-gray-50 py-4 border-b border-gray-200;
+}
+
+.navbar-breadcrumb-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.navbar-breadcrumb-list {
+    @apply flex items-center space-x-2 text-sm;
+}
+
+.navbar-breadcrumb-item {
+    @apply text-gray-500 hover:text-gray-700 transition-colors duration-200;
+}
+
+    .navbar-breadcrumb-item.current {
+        @apply text-gray-900 font-medium;
+    }
+
+.navbar-breadcrumb-separator {
+    @apply text-gray-400 mx-2;
+}
+
+/* Search Bar (Optional) */
+.navbar-search {
+    @apply hidden md:flex items-center mx-8 flex-1 max-w-md;
+}
+
+.navbar-search-input {
+    @apply w-full px-4 py-2 bg-white/10 border border-white/20 rounded-full text-white placeholder-gray-300;
+    @apply focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent;
+    @apply backdrop-blur-sm transition-all duration-300;
+}
+
+.navbar.scrolled .navbar-search-input {
+    @apply bg-gray-100 border-gray-300 text-gray-900 placeholder-gray-500;
+}
+
+.navbar-search-btn {
+    @apply ml-2 p-2 text-white hover:bg-white/10 rounded-full transition-colors duration-200;
+}
+
+.navbar.scrolled .navbar-search-btn {
+    @apply text-gray-700 hover:bg-gray-100;
+}
+
+/* Language Selector */
+.navbar-language {
+    @apply relative ml-4;
+}
+
+.navbar-language-btn {
+    @apply flex items-center space-x-1 px-3 py-2 text-white rounded-lg;
+    @apply hover:bg-white/10 transition-colors duration-200;
+}
+
+.navbar.scrolled .navbar-language-btn {
+    @apply text-gray-700 hover:bg-gray-100;
+}
+
+.navbar-language-menu {
+    @apply absolute top-full right-0 mt-2 w-40 bg-white/95 backdrop-blur-lg rounded-lg shadow-xl;
+    @apply transform -translate-y-2 opacity-0 invisible transition-all duration-300;
+    @apply border border-gray-200/50;
+}
+
+.navbar-language:hover .navbar-language-menu {
+    @apply transform translate-y-0 opacity-100 visible;
+}
+
+.navbar-language-item {
+    @apply block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-blue-600;
+    @apply transition-colors duration-200 first:rounded-t-lg last:rounded-b-lg;
+}
+
+/* Progress Indicator */
+.navbar-progress {
+    @apply absolute bottom-0 left-0 h-1 bg-gradient-to-r from-blue-600 to-purple-600;
+    @apply transform scale-x-0 origin-left transition-transform duration-300;
+}
+
+    .navbar-progress.visible {
+        @apply transform scale-x-100;
+    }
+
+/* Notification Badge */
+.navbar-notification {
+    @apply relative;
+}
+
+.navbar-notification-badge {
+    @apply absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-xs;
+    @apply rounded-full flex items-center justify-center font-bold;
+    @apply animate-pulse;
+}
+
+/* Sticky Behavior */
+.navbar-sticky {
+    @apply sticky top-0;
+}
+
+/* Theme Toggle */
+.navbar-theme-toggle {
+    @apply p-2 text-white hover:bg-white/10 rounded-lg transition-colors duration-200;
+}
+
+.navbar.scrolled .navbar-theme-toggle {
+    @apply text-gray-700 hover:bg-gray-100;
+}
+
+/* Social Links in Mobile Menu */
+.navbar-mobile-social {
+    @apply flex justify-center space-x-4 py-4 border-t border-gray-200;
+}
+
+.navbar-mobile-social-link {
+    @apply w-10 h-10 bg-gray-100 text-gray-600 rounded-full flex items-center justify-center;
+    @apply hover:bg-blue-100 hover:text-blue-600 transition-colors duration-200;
+}
+
+/* Animations */
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.navbar-animate-in {
+    animation: slideDown 0.3s ease-out;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+    .navbar-search {
+        @apply hidden;
+    }
+
+    .navbar-language {
+        @apply hidden;
+    }
+}
+
+@media (max-width: 640px) {
+    .navbar-container {
+        @apply px-4;
+    }
+
+    .navbar-content {
+        @apply h-14;
+    }
+
+    .navbar-logo-text {
+        @apply text-lg;
+    }
+
+    .navbar-mobile-menu {
+        @apply left-4 right-4 rounded-xl;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar {
+        @apply hidden;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .navbar,
+    .navbar-mobile-menu,
+    .navbar-dropdown-menu,
+    .navbar-nav-link::after {
+        @apply transition-none;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .navbar.scrolled {
+        @apply bg-white border-b-2 border-black;
+    }
+
+    .navbar-nav-link {
+        @apply border border-transparent;
+    }
+
+        .navbar-nav-link:hover {
+            @apply border-current;
+        }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .navbar.scrolled {
+        @apply bg-gray-900/95;
+    }
+
+        .navbar.scrolled .navbar-logo-text {
+            @apply text-white;
+        }
+
+        .navbar.scrolled .navbar-nav-link {
+            @apply text-gray-300 hover:text-white hover:bg-gray-800;
+        }
+
+        .navbar.scrolled .navbar-mobile-btn {
+            @apply text-gray-300 hover:bg-gray-800;
+        }
+
+    .navbar-mobile-menu {
+        @apply bg-gray-900/95;
+    }
+
+    .navbar-mobile-link {
+        @apply text-gray-300 hover:text-white hover:bg-gray-800;
+    }
+
+    .navbar-dropdown-menu {
+        @apply bg-gray-900/95 border-gray-700/50;
+    }
+
+    .navbar-dropdown-item {
+        @apply text-gray-300 hover:bg-gray-800 hover:text-white;
+    }
+}

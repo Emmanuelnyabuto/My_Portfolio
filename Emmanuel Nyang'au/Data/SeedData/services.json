@@ -1,0 +1,726 @@
+[
+  {
+    "id": 1,
+    "name": "Full-Stack Web Development",
+    "slug": "full-stack-web-development",
+    "category": "Web Development",
+    "shortDescription": "End-to-end web application development using modern technologies and best practices.",
+    "description": "Comprehensive web development services covering both frontend and backend development. I build responsive, scalable, and secure web applications using cutting-edge technologies like React, Node.js, Python, and cloud platforms. From simple business websites to complex enterprise applications, I deliver solutions that drive business growth and provide exceptional user experiences.",
+    "icon": "/images/services/web-development.svg",
+    "image": "/images/services/web-development-hero.jpg",
+    "features": [
+      "Responsive design for all devices",
+      "Modern JavaScript frameworks (React, Vue.js, Angular)",
+      "Server-side development (Node.js, Python, .NET)",
+      "Database design and optimization",
+      "API development and integration",
+      "Cloud deployment and DevOps",
+      "Performance optimization and SEO",
+      "Security best practices implementation",
+      "Testing and quality assurance",
+      "Ongoing maintenance and support"
+    ],
+    "technologies": [
+      "React",
+      "Vue.js",
+      "Angular",
+      "Node.js",
+      "Python",
+      "Django",
+      "Flask",
+      ".NET Core",
+      "MongoDB",
+      "PostgreSQL",
+      "MySQL",
+      "Redis",
+      "AWS",
+      "Azure",
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "Jest",
+      "Cypress"
+    ],
+    "benefits": [
+      "Faster time-to-market with agile development",
+      "Scalable architecture that grows with your business",
+      "Modern, user-friendly interfaces",
+      "High performance and reliability",
+      "SEO-optimized for better search rankings",
+      "Mobile-first responsive design",
+      "Secure and compliant development practices"
+    ],
+    "process": [
+      {
+        "step": 1,
+        "title": "Discovery & Planning",
+        "description": "Understanding your requirements, goals, and technical specifications"
+      },
+      {
+        "step": 2,
+        "title": "Design & Architecture",
+        "description": "Creating wireframes, mockups, and technical architecture plans"
+      },
+      {
+        "step": 3,
+        "title": "Development",
+        "description": "Agile development with regular updates and feedback cycles"
+      },
+      {
+        "step": 4,
+        "title": "Testing & QA",
+        "description": "Comprehensive testing across devices, browsers, and use cases"
+      },
+      {
+        "step": 5,
+        "title": "Deployment & Launch",
+        "description": "Smooth deployment with monitoring and performance optimization"
+      },
+      {
+        "step": 6,
+        "title": "Support & Maintenance",
+        "description": "Ongoing support, updates, and feature enhancements"
+      }
+    ],
+    "pricing": {
+      "startingPrice": "$5,000",
+      "priceRange": "$5,000 - $50,000+",
+      "billingModel": "Project-based or hourly",
+      "hourlyRate": "$75 - $125"
+    },
+    "deliveryTime": "4-16 weeks",
+    "isActive": true,
+    "isFeatured": true,
+    "displayOrder": 1,
+    "createdAt": "2024-01-01T00:00:00Z",
+    "updatedAt": "2024-12-01T00:00:00Z"
+  },
+  {
+    "id": 2,
+    "name": "Mobile App Development",
+    "slug": "mobile-app-development",
+    "category": "Mobile Development",
+    "shortDescription": "Cross-platform and native mobile applications for iOS and Android platforms.",
+    "description": "Professional mobile app development services for iOS and Android platforms. I specialize in React Native for cross-platform development and native development when platform-specific features are required. From concept to App Store deployment, I create mobile applications that engage users and drive business results.",
+    "icon": "/images/services/mobile-development.svg",
+    "image": "/images/services/mobile-development-hero.jpg",
+    "features": [
+      "Cross-platform development with React Native",
+      "Native iOS and Android development",
+      "UI/UX design for mobile interfaces",
+      "App Store and Google Play deployment",
+      "Push notifications and real-time features",
+      "Offline functionality and data synchronization",
+      "Performance optimization for mobile devices",
+      "Integration with device features (camera, GPS, etc.)",
+      "App analytics and crash reporting",
+      "Continuous updates and maintenance"
+    ],
+    "technologies": [
+      "React Native",
+      "iOS (Swift)",
+      "Android (Kotlin/Java)",
+      "Flutter",
+      "Firebase",
+      "Redux",
+      "TypeScript",
+      "GraphQL",
+      "SQLite",
+      "Core Data",
+      "Fastlane",
+      "CodePush",
+      "TestFlight",
+      "Google Play Console"
+    ],
+    "benefits": [
+      "Reach both iOS and Android users efficiently",
+      "Native performance and user experience",
+      "Cost-effective cross-platform development",
+      "Faster development and deployment cycles",
+      "Access to device-specific features",
+      "Offline-first architecture capabilities",
+      "App Store optimization for better discoverability"
+    ],
+    "process": [
+      {
+        "step": 1,
+        "title": "App Strategy & Planning",
+        "description": "Defining app goals, target audience, and feature requirements"
+      },
+      {
+        "step": 2,
+        "title": "UI/UX Design",
+        "description": "Creating intuitive and engaging mobile user interfaces"
+      },
+      {
+        "step": 3,
+        "title": "Development",
+        "description": "Building the app with regular testing on real devices"
+      },
+      {
+        "step": 4,
+        "title": "Testing & QA",
+        "description": "Comprehensive testing on multiple devices and OS versions"
+      },
+      {
+        "step": 5,
+        "title": "App Store Submission",
+        "description": "Preparing and submitting apps to App Store and Google Play"
+      },
+      {
+        "step": 6,
+        "title": "Launch & Support",
+        "description": "Post-launch monitoring, updates, and feature additions"
+      }
+    ],
+    "pricing": {
+      "startingPrice": "$8,000",
+      "priceRange": "$8,000 - $75,000+",
+      "billingModel": "Project-based",
+      "hourlyRate": "$80 - $130"
+    },
+    "deliveryTime": "8-20 weeks",
+    "isActive": true,
+    "isFeatured": true,
+    "displayOrder": 2,
+    "createdAt": "2024-01-01T00:00:00Z",
+    "updatedAt": "2024-12-01T00:00:00Z"
+  },
+  {
+    "id": 3,
+    "name": "E-commerce Solutions",
+    "slug": "ecommerce-solutions",
+    "category": "E-commerce",
+    "shortDescription": "Custom e-commerce platforms and online stores with payment processing and inventory management.",
+    "description": "Complete e-commerce development services from simple online stores to complex multi-vendor marketplaces. I build secure, scalable e-commerce solutions with integrated payment processing, inventory management, and customer relationship tools. Whether you need a custom solution or want to enhance an existing platform, I deliver e-commerce experiences that convert visitors into customers.",
+    "icon": "/images/services/ecommerce.svg",
+    "image": "/images/services/ecommerce-hero.jpg",
+    "features": [
+      "Custom e-commerce platform development",
+      "Multi-vendor marketplace solutions",
+      "Payment gateway integration (Stripe, PayPal, etc.)",
+      "Inventory and order management systems",
+      "Customer account and wishlist functionality",
+      "Shopping cart and checkout optimization",
+      "Product catalog with advanced filtering",
+      "Mobile-responsive design",
+      "SEO optimization for product pages",
+      "Analytics and reporting dashboards"
+    ],
+    "technologies": [
+      "Shopify",
+      "WooCommerce",
+      "Magento",
+      "React",
+      "Next.js",
+      "Node.js",
+      "Stripe API",
+      "PayPal API",
+      "MongoDB",
+      "PostgreSQL",
+      "AWS S3",
+      "CDN",
+      "Elasticsearch",
+      "Redis",
+      "Docker"
+    ],
+    "benefits": [
+      "Increase online sales and revenue",
+      "Reduce cart abandonment rates",
+      "Streamline order fulfillment processes",
+      "Better customer experience and retention",
+      "Scalable architecture for business growth",
+      "Mobile-optimized for on-the-go shopping",
+      "Advanced analytics for data-driven decisions"
+    ],
+    "process": [
+      {
+        "step": 1,
+        "title": "Business Analysis",
+        "description": "Understanding your products, customers, and business model"
+      },
+      {
+        "step": 2,
+        "title": "Platform Selection",
+        "description": "Choosing the best e-commerce platform for your needs"
+      },
+      {
+        "step": 3,
+        "title": "Design & Development",
+        "description": "Creating an engaging and conversion-optimized store"
+      },
+      {
+        "step": 4,
+        "title": "Payment & Security Setup",
+        "description": "Integrating secure payment processing and SSL certificates"
+      },
+      {
+        "step": 5,
+        "title": "Testing & Launch",
+        "description": "Thorough testing of all e-commerce functionality"
+      },
+      {
+        "step": 6,
+        "title": "Optimization & Growth",
+        "description": "Ongoing optimization for better conversions and sales"
+      }
+    ],
+    "pricing": {
+      "startingPrice": "$10,000",
+      "priceRange": "$10,000 - $100,000+",
+      "billingModel": "Project-based",
+      "hourlyRate": "$85 - $135"
+    },
+    "deliveryTime": "6-20 weeks",
+    "isActive": true,
+    "isFeatured": true,
+    "displayOrder": 3,
+    "createdAt": "2024-01-01T00:00:00Z",
+    "updatedAt": "2024-12-01T00:00:00Z"
+  },
+  {
+    "id": 4,
+    "name": "API Development & Integration",
+    "slug": "api-development-integration",
+    "category": "Backend Development",
+    "shortDescription": "RESTful APIs, GraphQL services, and third-party system integrations.",
+    "description": "Professional API development and integration services to connect your applications and systems. I design and build robust, scalable APIs that follow industry best practices and provide seamless data exchange between different platforms. From RESTful APIs to GraphQL services, I ensure your systems communicate effectively and securely.",
+    "icon": "/images/services/api-development.svg",
+    "image": "/images/services/api-development-hero.jpg",
+    "features": [
+      "RESTful API design and development",
+      "GraphQL API implementation",
+      "Third-party API integration",
+      "API documentation and testing",
+      "Authentication and authorization",
+      "Rate limiting and security measures",
+      "API versioning and migration",
+      "Real-time APIs with WebSocket",
+      "Microservices architecture",
+      "API monitoring and analytics"
+    ],
+    "technologies": [
+      "Node.js",
+      "Express",
+      "FastAPI",
+      "Django REST",
+      "GraphQL",
+      "Apollo",
+      "JWT",
+      "OAuth 2.0",
+      "Swagger",
+      "Postman",
+      "Redis",
+      "MongoDB",
+      "PostgreSQL",
+      "Docker",
+      "Kubernetes",
+      "AWS API Gateway"
+    ],
+    "benefits": [
+      "Seamless data exchange between systems",
+      "Improved application performance and scalability",
+      "Better third-party service integration",
+      "Enhanced security and data protection",
+      "Standardized development practices",
+      "Easier maintenance and updates",
+      "Support for multiple client applications"
+    ],
+    "process": [
+      {
+        "step": 1,
+        "title": "Requirements Analysis",
+        "description": "Understanding data flow and integration requirements"
+      },
+      {
+        "step": 2,
+        "title": "API Design",
+        "description": "Designing API endpoints, data models, and specifications"
+      },
+      {
+        "step": 3,
+        "title": "Development",
+        "description": "Building APIs with proper error handling and validation"
+      },
+      {
+        "step": 4,
+        "title": "Testing",
+        "description": "Comprehensive testing with automated test suites"
+      },
+      {
+        "step": 5,
+        "title": "Documentation",
+        "description": "Creating detailed API documentation and examples"
+      },
+      {
+        "step": 6,
+        "title": "Deployment & Monitoring",
+        "description": "Deploying APIs with monitoring and alerting systems"
+      }
+    ],
+    "pricing": {
+      "startingPrice": "$3,000",
+      "priceRange": "$3,000 - $30,000+",
+      "billingModel": "Project-based or hourly",
+      "hourlyRate": "$70 - $120"
+    },
+    "deliveryTime": "2-12 weeks",
+    "isActive": true,
+    "isFeatured": false,
+    "displayOrder": 4,
+    "createdAt": "2024-01-01T00:00:00Z",
+    "updatedAt": "2024-12-01T00:00:00Z"
+  },
+  {
+    "id": 5,
+    "name": "Cloud Solutions & DevOps",
+    "slug": "cloud-solutions-devops",
+    "category": "Cloud & DevOps",
+    "shortDescription": "Cloud migration, infrastructure automation, and DevOps implementation.",
+    "description": "Comprehensive cloud solutions and DevOps services to help your business leverage the power of cloud computing. I provide cloud migration strategies, infrastructure automation, continuous integration/deployment pipelines, and ongoing cloud management. Whether you're moving to the cloud or optimizing existing cloud infrastructure, I ensure your applications are scalable, secure, and cost-effective.",
+    "icon": "/images/services/cloud-devops.svg",
+    "image": "/images/services/cloud-devops-hero.jpg",
+    "features": [
+      "Cloud migration planning and execution",
+      "Infrastructure as Code (IaC)",
+      "CI/CD pipeline setup and optimization",
+      "Container orchestration with Kubernetes",
+      "Monitoring and logging solutions",
+      "Auto-scaling and load balancing",
+      "Security and compliance implementation",
+      "Cost optimization strategies",
+      "Disaster recovery planning",
+      "Multi-cloud and hybrid solutions"
+    ],
+    "technologies": [
+      "AWS",
+      "Azure",
+      "Google Cloud",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "Ansible",
+      "Jenkins",
+      "GitLab CI",
+      "GitHub Actions",
+      "Prometheus",
+      "Grafana",
+      "ELK Stack",
+      "Helm",
+      "Istio"
+    ],
+    "benefits": [
+      "Reduced infrastructure costs",
+      "Improved application scalability and reliability",
+      "Faster deployment and release cycles",
+      "Enhanced security and compliance",
+      "Better disaster recovery capabilities",
+      "Increased development team productivity",
+      "24/7 monitoring and alerting"
+    ],
+    "process": [
+      {
+        "step": 1,
+        "title": "Assessment",
+        "description": "Analyzing current infrastructure and identifying opportunities"
+      },
+      {
+        "step": 2,
+        "title": "Strategy & Planning",
+        "description": "Developing cloud migration and DevOps implementation strategy"
+      },
+      {
+        "step": 3,
+        "title": "Implementation",
+        "description": "Executing migration and setting up DevOps processes"
+      },
+      {
+        "step": 4,
+        "title": "Testing & Validation",
+        "description": "Ensuring all systems work correctly in the new environment"
+      },
+      {
+        "step": 5,
+        "title": "Training & Handover",
+        "description": "Training your team on new processes and tools"
+      },
+      {
+        "step": 6,
+        "title": "Ongoing Support",
+        "description": "Continuous monitoring, optimization, and support"
+      }
+    ],
+    "pricing": {
+      "startingPrice": "$5,000",
+      "priceRange": "$5,000 - $50,000+",
+      "billingModel": "Project-based or retainer",
+      "hourlyRate": "$80 - $140"
+    },
+    "deliveryTime": "4-16 weeks",
+    "isActive": true,
+    "isFeatured": false,
+    "displayOrder": 5,
+    "createdAt": "2024-01-01T00:00:00Z",
+    "updatedAt": "2024-12-01T00:00:00Z"
+  },
+  {
+    "id": 6,
+    "name": "Database Design & Optimization",
+    "slug": "database-design-optimization",
+    "category": "Database",
+    "shortDescription": "Database architecture, performance tuning, and data migration services.",
+    "description": "Expert database design and optimization services to ensure your applications perform at their best. I provide database architecture consulting, performance tuning, query optimization, and data migration services. Whether you're starting with a new database or need to optimize an existing one, I help you build efficient, scalable data solutions.",
+    "icon": "/images/services/database.svg",
+    "image": "/images/services/database-hero.jpg",
+    "features": [
+      "Database architecture and design",
+      "Performance tuning and optimization",
+      "Query optimization and indexing",
+      "Data migration and ETL processes",
+      "Database security and backup strategies",
+      "Scalability planning and sharding",
+      "NoSQL and SQL database expertise",
+      "Data modeling and normalization",
+      "Monitoring and maintenance",
+      "Disaster recovery planning"
+    ],
+    "technologies": [
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "Redis",
+      "Elasticsearch",
+      "SQL Server",
+      "Oracle",
+      "Cassandra",
+      "DynamoDB",
+      "Neo4j",
+      "Apache Kafka",
+      "Apache Airflow",
+      "Pandas",
+      "Apache Spark"
+    ],
+    "benefits": [
+      "Improved application performance",
+      "Reduced database costs and resource usage",
+      "Better data integrity and consistency",
+      "Enhanced security and compliance",
+      "Faster query execution times",
+      "Improved scalability for growing data",
+      "Reliable backup and recovery procedures"
+    ],
+    "process": [
+      {
+        "step": 1,
+        "title": "Database Assessment",
+        "description": "Analyzing current database performance and structure"
+      },
+      {
+        "step": 2,
+        "title": "Design & Planning",
+        "description": "Creating optimal database schema and architecture"
+      },
+      {
+        "step": 3,
+        "title": "Implementation",
+        "description": "Implementing database changes and optimizations"
+      },
+      {
+        "step": 4,
+        "title": "Testing & Validation",
+        "description": "Testing performance improvements and data integrity"
+      },
+      {
+        "step": 5,
+        "title": "Migration",
+        "description": "Safely migrating data if required"
+      },
+      {
+        "step": 6,
+        "title": "Monitoring & Maintenance",
+        "description": "Setting up monitoring and ongoing maintenance procedures"
+      }
+    ],
+    "pricing": {
+      "startingPrice": "$2,500",
+      "priceRange": "$2,500 - $25,000+",
+      "billingModel": "Project-based or hourly",
+      "hourlyRate": "$75 - $125"
+    },
+    "deliveryTime": "2-8 weeks",
+    "isActive": true,
+    "isFeatured": false,
+    "displayOrder": 6,
+    "createdAt": "2024-01-01T00:00:00Z",
+    "updatedAt": "2024-12-01T00:00:00Z"
+  },
+  {
+    "id": 7,
+    "name": "Technical Consulting",
+    "slug": "technical-consulting",
+    "category": "Consulting",
+    "shortDescription": "Strategic technology consulting and architecture review services.",
+    "description": "Strategic technical consulting services to help businesses make informed technology decisions. I provide architecture reviews, technology stack recommendations, code audits, and strategic planning for digital transformation initiatives. Whether you need a second opinion on technical decisions or guidance on scaling your technology infrastructure, I offer expert insights and practical recommendations.",
+    "icon": "/images/services/consulting.svg",
+    "image": "/images/services/consulting-hero.jpg",
+    "features": [
+      "Technology strategy and roadmap planning",
+      "Architecture review and recommendations",
+      "Code review and quality assessment",
+      "Performance analysis and optimization",
+      "Security audit and compliance review",
+      "Technology stack evaluation",
+      "Team mentoring and training",
+      "Project planning and estimation",
+      "Risk assessment and mitigation",
+      "Digital transformation guidance"
+    ],
+    "technologies": [
+      "All major web technologies",
+      "Cloud platforms",
+      "Databases",
+      "Development frameworks",
+      "DevOps tools",
+      "Security tools",
+      "Monitoring solutions",
+      "Testing frameworks"
+    ],
+    "benefits": [
+      "Make informed technology decisions",
+      "Reduce technical debt and risks",
+      "Improve code quality and maintainability",
+      "Optimize performance and costs",
+      "Accelerate development processes",
+      "Enhance team skills and knowledge",
+      "Better project planning and execution"
+    ],
+    "process": [
+      {
+        "step": 1,
+        "title": "Initial Assessment",
+        "description": "Understanding your current technology landscape and challenges"
+      },
+      {
+        "step": 2,
+        "title": "Analysis",
+        "description": "Detailed analysis of systems, code, and processes"
+      },
+      {
+        "step": 3,
+        "title": "Recommendations",
+        "description": "Providing detailed recommendations and implementation roadmap"
+      },
+      {
+        "step": 4,
+        "title": "Presentation",
+        "description": "Presenting findings and recommendations to stakeholders"
+      },
+      {
+        "step": 5,
+        "title": "Implementation Support",
+        "description": "Supporting the implementation of recommended changes"
+      },
+      {
+        "step": 6,
+        "title": "Follow-up",
+        "description": "Ongoing support and progress monitoring"
+      }
+    ],
+    "pricing": {
+      "startingPrice": "$1,500",
+      "priceRange": "$1,500 - $15,000+",
+      "billingModel": "Hourly or project-based",
+      "hourlyRate": "$100 - $150"
+    },
+    "deliveryTime": "1-8 weeks",
+    "isActive": true,
+    "isFeatured": false,
+    "displayOrder": 7,
+    "createdAt": "2024-01-01T00:00:00Z",
+    "updatedAt": "2024-12-01T00:00:00Z"
+  },
+  {
+    "id": 8,
+    "name": "Maintenance & Support",
+    "slug": "maintenance-support",
+    "category": "Support",
+    "shortDescription": "Ongoing website and application maintenance, updates, and technical support.",
+    "description": "Comprehensive maintenance and support services to keep your websites and applications running smoothly. I provide regular updates, security patches, performance monitoring, bug fixes, and feature enhancements. With proactive maintenance and reliable support, your digital assets remain secure, fast, and up-to-date.",
+    "icon": "/images/services/maintenance.svg",
+    "image": "/images/services/maintenance-hero.jpg",
+    "features": [
+      "Regular security updates and patches",
+      "Performance monitoring and optimization",
+      "Bug fixes and issue resolution",
+      "Feature updates and enhancements",
+      "Database maintenance and backups",
+      "SSL certificate management",
+      "Content updates and changes",
+      "Analytics and reporting",
+      "Emergency support and recovery",
+      "Technology upgrade planning"
+    ],
+    "technologies": [
+      "All supported development technologies",
+      "Monitoring tools",
+      "Backup solutions",
+      "Security tools",
+      "Analytics platforms",
+      "CDN services",
+      "SSL providers"
+    ],
+    "benefits": [
+      "Improved website/app reliability and uptime",
+      "Enhanced security and protection",
+      "Better performance and user experience",
+      "Regular feature improvements",
+      "Peace of mind with professional support",
+      "Cost-effective compared to in-house maintenance",
+      "Proactive issue prevention"
+    ],
+    "process": [
+      {
+        "step": 1,
+        "title": "Initial Assessment",
+        "description": "Evaluating current state and maintenance requirements"
+      },
+      {
+        "step": 2,
+        "title": "Maintenance Plan",
+        "description": "Creating customized maintenance schedule and procedures"
+      },
+      {
+        "step": 3,
+        "title": "Setup & Monitoring",
+        "description": "Installing monitoring tools and backup systems"
+      },
+      {
+        "step": 4,
+        "title": "Regular Maintenance",
+        "description": "Performing scheduled maintenance tasks and updates"
+      },
+      {
+        "step": 5,
+        "title": "Reporting",
+        "description": "Providing regular reports on performance and activities"
+      },
+      {
+        "step": 6,
+        "title": "Continuous Improvement",
+        "description": "Ongoing optimization and enhancement recommendations"
+      }
+    ],
+    "pricing": {
+      "startingPrice": "$300/month",
+      "priceRange": "$300 - $2,000+/month",
+      "billingModel": "Monthly retainer",
+      "hourlyRate": "$70 - $110"
+    },
+    "deliveryTime": "Ongoing",
+    "isActive": true,
+    "isFeatured": false,
+    "displayOrder": 8,
+    "createdAt": "2024-01-01T00:00:00Z",
+    "updatedAt": "2024-12-01T00:00:00Z"
+  }
+]

@@ -1,0 +1,183 @@
+/* Hero Section Styles */
+.hero-section {
+    @apply relative min-h-screen flex items-center justify-center overflow-hidden;
+}
+
+.hero-background {
+    @apply absolute inset-0 z-0;
+}
+
+.hero-video {
+    @apply w-full h-full object-cover;
+}
+
+.hero-overlay {
+    @apply absolute inset-0 bg-gradient-to-br from-gray-900/80 via-gray-900/60 to-transparent z-10;
+}
+
+.hero-content {
+    @apply relative z-20 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto;
+}
+
+.hero-title {
+    @apply text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-6;
+    background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero-subtitle {
+    @apply text-xl sm:text-2xl lg:text-3xl text-gray-200 mb-8 font-light;
+    animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+.hero-description {
+    @apply text-lg text-gray-300 mb-12 max-w-2xl mx-auto leading-relaxed;
+    animation: fadeInUp 1s ease-out 0.4s both;
+}
+
+.hero-cta {
+    @apply flex flex-col sm:flex-row gap-4 justify-center items-center;
+    animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+.hero-btn-primary {
+    @apply px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full;
+    @apply hover:from-blue-700 hover:to-purple-700 transform hover:-translate-y-1 transition-all duration-300;
+    @apply shadow-lg hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-300;
+}
+
+.hero-btn-secondary {
+    @apply px-8 py-4 border-2 border-white text-white font-semibold rounded-full;
+    @apply hover:bg-white hover:text-gray-900 transform hover:-translate-y-1 transition-all duration-300;
+    @apply shadow-lg hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-white/30;
+}
+
+.hero-scroll-indicator {
+    @apply absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20;
+    animation: bounce 2s infinite;
+}
+
+.hero-scroll-arrow {
+    @apply w-6 h-6 text-white opacity-70 hover:opacity-100 transition-opacity;
+}
+
+/* Parallax Elements */
+.hero-parallax-element {
+    @apply absolute opacity-10;
+    animation: float 6s ease-in-out infinite;
+}
+
+    .hero-parallax-element:nth-child(2) {
+        animation-delay: -2s;
+    }
+
+    .hero-parallax-element:nth-child(3) {
+        animation-delay: -4s;
+    }
+
+/* Animated Background Particles */
+.hero-particles {
+    @apply absolute inset-0 overflow-hidden pointer-events-none;
+}
+
+.hero-particle {
+    @apply absolute w-2 h-2 bg-white rounded-full opacity-20;
+    animation: particle-float 20s linear infinite;
+}
+
+    .hero-particle:nth-child(2n) {
+        @apply w-1 h-1;
+        animation-duration: 15s;
+    }
+
+    .hero-particle:nth-child(3n) {
+        @apply w-3 h-3;
+        animation-duration: 25s;
+    }
+
+/* Typography Enhancements */
+.hero-highlight {
+    @apply relative;
+}
+
+    .hero-highlight::after {
+        content: '';
+        @apply absolute bottom-0 left-0 w-full h-3 bg-gradient-to-r from-blue-400 to-purple-400;
+        @apply opacity-30 -z-10 transform skew-x-12;
+    }
+
+/* Responsive Adjustments */
+@media (max-width: 640px) {
+    .hero-title {
+        @apply text-3xl leading-tight;
+    }
+
+    .hero-subtitle {
+        @apply text-lg;
+    }
+
+    .hero-description {
+        @apply text-base;
+    }
+
+    .hero-cta {
+        @apply px-4;
+    }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    33% {
+        transform: translateY(-10px) rotate(120deg);
+    }
+
+    66% {
+        transform: translateY(5px) rotate(240deg);
+    }
+}
+
+@keyframes particle-float {
+    0% {
+        transform: translateY(100vh) translateX(0px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.2;
+    }
+
+    90% {
+        opacity: 0.2;
+    }
+
+    100% {
+        transform: translateY(-100vh) translateX(100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .hero-overlay {
+        @apply from-gray-900/90 via-gray-900/70;
+    }
+}

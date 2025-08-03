@@ -1,0 +1,459 @@
+﻿@page
+@model PortfolioSite.Models.ViewModels.HomeViewModel
+@{
+    ViewData["Title"] = Model.SeoMeta.Title ?? "Creative Director & Digital Strategist | Video, Design & Development";
+    ViewData["Description"] = Model.SeoMeta.Description ?? "Award-winning creative professional specializing in video production, brand design, and web development. Bringing stories to life through exceptional digital experiences.";
+    ViewData["Keywords"] = Model.SeoMeta.Keywords ?? "video production, color grading, web design, brand identity, digital marketing, creative director";
+    ViewData["CurrentPage"] = "Home";
+    ViewData["OgImage"] = "/images/hero/og-home.jpg";
+}
+
+@section Head {
+    <!-- Preload critical assets -->
+    <link rel="preload" href="@Model.Hero.BackgroundMedia" as="image" />
+    <link rel="preload" href="/css/components/hero.css" as="style" />
+
+    <!-- Component-specific CSS -->
+    <link href="~/css/components/hero.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/css/components/portfolio.css" rel="stylesheet" asp-append-version="true" />
+}
+
+<!-- Hero Section -->
+<section class="hero-section relative min-h-screen flex items-center justify-center overflow-hidden" id="hero">
+    <!-- Background Media -->
+    @if (Model.Hero.MediaType == PortfolioSite.Models.ViewModels.HeroMediaType.Video)
+    {
+        <div class="absolute inset-0 z-0">
+            <video autoplay muted loop playsinline class="w-full h-full object-cover">
+                <source src="@Model.Hero.BackgroundMedia" type="video/mp4">
+                <!-- Fallback image -->
+                <img src="/images/hero/hero-fallback.jpg" alt="Hero background" class="w-full h-full object-cover" />
+            </video>
+        </div>
+    }
+    else
+    {
+        <div class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
+             style="background-image: url('@Model.Hero.BackgroundMedia');">
+        </div>
+    }
+
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-black/40 z-10"></div>
+
+    <!-- Content -->
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+        <div class="max-w-4xl mx-auto">
+            <!-- Availability Badge -->
+            @if (Model.Availability.ShowOnHomepage && Model.IsAvailableForWork)
+            {
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-green-500/20 border border-green-500/30 text-green-200 text-sm font-medium mb-6 animate-pulse">
+                    <div class="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
+                    @Model.Availability.StatusDisplay
+                </div>
+            }
+
+            <!-- Main Headline -->
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+                <span class="gradient-text">@Model.Hero.Headline</span>
+            </h1>
+
+            <!-- Subheading -->
+            <p class="text-xl md:text-2xl text-gray-200 mb-8 max-w-3xl mx-auto leading-relaxed">
+                @Model.Hero.Subheading
+            </p>
+
+            <!-- Description -->
+            <p class="text-lg text-gray-300 mb-10 max-w-2xl mx-auto">
+                @Model.Hero.Description
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+                <a href="@Model.Hero.PrimaryCtaUrl"
+                   class="btn-primary text-lg px-8 py-4 group inline-flex items-center"
+                   data-analytics="hero-primary-cta">
+                    @Model.Hero.PrimaryCta
+                    <svg class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+                <a href="@Model.Hero.SecondaryCtaUrl"
+                   class="btn-secondary text-lg px-8 py-4"
+                   data-analytics="hero-secondary-cta">
+                    @Model.Hero.SecondaryCta
+                </a>
+            </div>
+
+            <!-- Social Proof -->
+            @if (Model.Hero.SocialProofItems.Any())
+            {
+                <div class="flex flex-wrap justify-center items-center gap-6 text-gray-300">
+                    @foreach (var proofItem in Model.Hero.SocialProofItems)
+                    {
+                        <div class="flex items-center space-x-2">
+                            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            <span class="text-sm">@proofItem</span>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#featured-work" class="inline-block p-2 rounded-full border-2 border-white/30 hover:border-white/60 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Work Section -->
+<section class="py-20 bg-gray-50" id="featured-work">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Featured Work</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                A showcase of recent projects that demonstrate creativity, technical excellence, and results-driven solutions.
+            </p>
+        </div>
+
+        <!-- Featured Projects Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            @foreach (var project in Model.FeaturedProjects.Take(6))
+            {
+                <article class="project-card group cursor-pointer"
+                         onclick="window.location.href='/Work/Detail?slug=@project.Slug'"
+                         data-analytics="featured-project-click"
+                         data-project-id="@project.Id">
+                    <!-- Project Image -->
+                    <div class="relative overflow-hidden rounded-lg bg-gray-200 aspect-video mb-6">
+                        <img src="@project.DisplayImage"
+                             alt="@project.Title"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                             loading="lazy" />
+
+                        <!-- Play button for video projects -->
+                        @if (project.Type == PortfolioSite.Models.Enums.ProjectType.VideoProduction ||
+                                            project.Type == PortfolioSite.Models.Enums.ProjectType.VideoEditing)
+                        {
+                            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div class="bg-white/90 rounded-full p-4">
+                                    <svg class="w-8 h-8 text-gray-900" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg>
+                                </div>
+                            </div>
+                        }
+
+                        <!-- Project Type Badge -->
+                        <div class="absolute top-4 left-4">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-white/90 text-gray-900">
+                                @project.TypeDisplay
+                            </span>
+                        </div>
+
+                        <!-- Client Logo -->
+                        @if (!string.IsNullOrEmpty(project.Client.LogoUrl))
+                        {
+                            <div class="absolute top-4 right-4">
+                                <img src="@project.Client.LogoUrl"
+                                     alt="@project.Client.Name"
+                                     class="h-8 w-auto bg-white/90 rounded p-1" />
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Project Info -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-2">
+                                @project.Title
+                            </h3>
+                            @if (project.IsFeatured)
+                            {
+                                <span class="flex-shrink-0 inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-yellow-100 text-yellow-800">
+                                    Featured
+                                </span>
+                            }
+                        </div>
+
+                        <p class="text-gray-600 line-clamp-3">@project.Description</p>
+
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>@project.Client.Name</span>
+                            <span>@project.Year</span>
+                        </div>
+
+                        <!-- Project Metrics -->
+                        @if (!string.IsNullOrEmpty(project.Metrics.PrimaryMetric))
+                        {
+                            <div class="flex items-center text-sm text-blue-600 font-medium">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                                </svg>
+                                @project.Metrics.PrimaryMetric
+                            </div>
+                        }
+
+                        <!-- Tags -->
+                        @if (project.Tags.Any())
+                        {
+                            <div class="flex flex-wrap gap-2">
+                                @foreach (var tag in project.Tags.Take(3))
+                                {
+                                    <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-gray-100 text-gray-700">
+                                        @tag
+                                    </span>
+                                }
+                                @if (project.Tags.Count > 3)
+                                {
+                                    <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-gray-100 text-gray-700">
+                                        +@(project.Tags.Count - 3) more
+                                    </span>
+                                }
+                            </div>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+
+        <!-- View All Work Button -->
+        <div class="text-center">
+            <a href="/Work"
+               class="btn-primary inline-flex items-center px-8 py-3"
+               data-analytics="view-all-work-click">
+                View All Work
+                <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+@if (Model.Stats.DisplayStats.Any())
+{
+    <section class="py-16 bg-blue-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                @foreach (var stat in Model.Stats.DisplayStats.Take(4))
+                {
+                    <div class="text-center text-white">
+                        <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="@stat.Value">
+                            @stat.Icon
+                        </div>
+                        <div class="text-2xl md:text-3xl font-bold mb-1">@stat.Value</div>
+                        <div class="text-blue-100">@stat.Label</div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Services Overview -->
+@if (Model.Services.Any())
+{
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Services</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    From concept to completion, I provide comprehensive creative solutions that drive results.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                @foreach (var service in Model.Services.Where(s => s.IsActive).Take(6))
+                {
+                    <div class="service-card p-8 rounded-lg border border-gray-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300 group">
+                        <!-- Service Icon -->
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-colors">
+                            <img src="@service.Icon" alt="@service.Title" class="w-6 h-6 group-hover:filter group-hover:brightness-0 group-hover:invert transition-all" />
+                        </div>
+
+                        <!-- Service Content -->
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
+                            @service.Title
+                        </h3>
+
+                        <p class="text-gray-600 mb-4 line-clamp-3">@service.Description</p>
+
+                        <!-- Key Features -->
+                        @if (service.KeyFeatures.Any())
+                        {
+                            <ul class="space-y-2 mb-6">
+                                @foreach (var feature in service.KeyFeatures.Take(3))
+                                {
+                                    <li class="flex items-center text-sm text-gray-600">
+                                        <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                        </svg>
+                                        @feature
+                                    </li>
+                                }
+                            </ul>
+                        }
+
+                        <!-- Price Range -->
+                        @if (!string.IsNullOrEmpty(service.PriceRange))
+                        {
+                            <div class="text-sm text-gray-500 mb-4">
+                                Starting at @service.PriceRange
+                            </div>
+                        }
+
+                        <!-- Learn More Link -->
+                        <a href="@service.Url"
+                           class="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium transition-colors">
+                            Learn More
+                            <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                        </a>
+                    </div>
+                }
+            </div>
+
+            <!-- View All Services Button -->
+            <div class="text-center mt-12">
+                <a href="/Services"
+                   class="btn-secondary inline-flex items-center px-8 py-3"
+                   data-analytics="view-all-services-click">
+                    View All Services
+                    <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Testimonials Section -->
+@if (Model.TopTestimonials.Any())
+{
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">What Clients Say</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Trusted by brands and creators worldwide to deliver exceptional results.
+                </p>
+            </div>
+
+            <!-- Testimonials Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                @foreach (var testimonial in Model.TopTestimonials)
+                {
+                    <div class="testimonial-card bg-white p-8 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <!-- Rating -->
+                        <div class="flex items-center mb-4">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <svg class="w-5 h-5 @(i <= testimonial.Rating ? "text-yellow-400" : "text-gray-300")"
+                                     fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                            }
+                        </div>
+
+                        <!-- Testimonial Content -->
+                        <blockquote class="text-gray-700 mb-6 leading-relaxed">
+                            "@testimonial.Content"
+                        </blockquote>
+
+                        <!-- Author -->
+                        <div class="flex items-center">
+                            <img src="@testimonial.DisplayPhoto"
+                                 alt="@testimonial.AuthorName"
+                                 class="w-12 h-12 rounded-full object-cover mr-4" />
+                            <div>
+                                <div class="font-semibold text-gray-900">@testimonial.AuthorName</div>
+                                <div class="text-sm text-gray-600">@testimonial.AuthorDesignation</div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- CTA Section -->
+<section class="py-20 bg-gradient-to-r from-blue-600 to-blue-800">
+    <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+            Ready to Bring Your Vision to Life?
+        </h2>
+        <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+            Let's discuss your project and create something extraordinary together.
+            I'm @(Model.IsAvailableForWork ? "currently available" : "taking on select projects") for new collaborations.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/Contact"
+               class="btn-primary bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 text-lg"
+               data-analytics="cta-contact-click">
+                Start a Project
+            </a>
+            <a href="/Work"
+               class="btn-secondary border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 text-lg"
+               data-analytics="cta-portfolio-click">
+                View Portfolio
+            </a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/modules/smooth-scroll.js" asp-append-version="true"></script>
+    <script src="~/js/modules/lazy-loading.js" asp-append-version="true"></script>
+    <script>
+        // Initialize smooth scrolling
+        document.addEventListener('DOMContentLoaded', function() {
+            // Counter animation
+            const counters = document.querySelectorAll('.counter');
+            const observerOptions = {
+                threshold: 0.7
+            };
+
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = counter.getAttribute('data-target');
+                        // Add counter animation logic here
+                        counterObserver.unobserve(counter);
+                    }
+                });
+            }, observerOptions);
+
+            counters.forEach(counter => counterObserver.observe(counter));
+
+            // Analytics tracking
+            document.querySelectorAll('[data-analytics]').forEach(element => {
+                element.addEventListener('click', function() {
+                    const action = this.getAttribute('data-analytics');
+                    if (typeof gtag !== 'undefined') {
+                        gtag('event', 'click', {
+                            event_category: 'homepage',
+                            event_label: action
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+}

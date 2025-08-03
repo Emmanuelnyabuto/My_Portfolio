@@ -1,0 +1,850 @@
+[
+  {
+    "id": 1,
+    "title": "E-Commerce Platform for TechStart Inc.",
+    "slug": "techstart-ecommerce-platform",
+    "shortDescription": "A modern, scalable e-commerce solution with advanced inventory management and seamless payment processing.",
+    "description": "Developed a comprehensive e-commerce platform for TechStart Inc., featuring a responsive React frontend, robust Node.js backend, and MongoDB database. The platform includes advanced features such as real-time inventory tracking, multi-payment gateway integration, automated order processing, and comprehensive analytics dashboard. The solution handles over 10,000 products and processes 500+ orders daily with 99.9% uptime.",
+    "category": "Web Development",
+    "type": "E-commerce",
+    "status": "Completed",
+    "featured": true,
+    "clientName": "TechStart Inc.",
+    "clientId": 1,
+    "startDate": "2024-03-01T00:00:00Z",
+    "endDate": "2024-08-15T00:00:00Z",
+    "launchDate": "2024-08-20T00:00:00Z",
+    "projectUrl": "https://techstart-store.com",
+    "githubUrl": "https://github.com/johndoe/techstart-ecommerce",
+    "caseStudyUrl": "/work/case-studies/techstart-ecommerce",
+    "images": [
+      {
+        "url": "/images/projects/techstart/hero.jpg",
+        "alt": "TechStart E-commerce Platform Homepage",
+        "caption": "Modern, responsive homepage with featured products",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/projects/techstart/dashboard.jpg",
+        "alt": "Admin Dashboard",
+        "caption": "Comprehensive admin dashboard with real-time analytics"
+      },
+      {
+        "url": "/images/projects/techstart/mobile.jpg",
+        "alt": "Mobile Shopping Experience",
+        "caption": "Optimized mobile shopping experience"
+      },
+      {
+        "url": "/images/projects/techstart/checkout.jpg",
+        "alt": "Streamlined Checkout Process",
+        "caption": "One-click checkout with multiple payment options"
+      }
+    ],
+    "technologies": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Redis",
+      "Stripe API",
+      "PayPal API",
+      "AWS S3",
+      "CloudFront",
+      "Docker",
+      "Kubernetes",
+      "Jest"
+    ],
+    "features": [
+      "Responsive design with mobile-first approach",
+      "Real-time inventory management",
+      "Multi-payment gateway integration (Stripe, PayPal, Apple Pay)",
+      "Advanced product filtering and search",
+      "User account management and order history",
+      "Admin dashboard with analytics and reporting",
+      "Automated email notifications",
+      "SEO optimization and structured data",
+      "Progressive Web App (PWA) capabilities",
+      "Multi-language support (EN, ES, FR)"
+    ],
+    "challenges": [
+      "Rapid development timeline with limited resources",
+      "Integrating accurate carbon footprint calculation algorithms",
+      "Creating engaging user experience for sustainability tracking",
+      "Building scalable architecture for future feature expansion"
+    ],
+    "solutions": [
+      "Used agile development methodology with weekly sprints and stakeholder reviews",
+      "Integrated established carbon calculation APIs and verified methodologies",
+      "Implemented gamification elements and social features to increase engagement",
+      "Built modular architecture with clear separation of concerns for easy scaling"
+    ],
+    "results": [
+      "Successfully secured $2M Series A funding",
+      "1,000+ beta users within first month",
+      "4.5+ star rating on product review platforms",
+      "85% user retention rate after 30 days",
+      "Featured in 3 major environmental tech publications"
+    ],
+    "tags": [ "MVP", "Startup", "Environmental Tech", "Vue.js", "Rapid Development" ],
+    "difficulty": "Intermediate",
+    "teamSize": 2,
+    "budget": "$25,000",
+    "testimonialId": 7,
+    "fundingRaised": "$2,000,000",
+    "metrics": {
+      "performance": {
+        "pagespeedScore": 92,
+        "loadTime": "1.1s",
+        "pwaScore": 95,
+        "mobileOptimization": "100%"
+      },
+      "business": {
+        "betaUsers": 1000,
+        "retentionRate30Day": "85%",
+        "fundingSecured": "$2M",
+        "mediaFeatures": 3
+      }
+    },
+    "createdAt": "2024-12-20T12:00:00Z",
+    "updatedAt": "2024-12-20T12:00:00Z",
+    "isActive": true
+  },
+  {
+    "id": 8,
+    "title": "Multi-Vendor Marketplace Platform",
+    "slug": "retailmax-marketplace",
+    "shortDescription": "Comprehensive multi-vendor e-commerce marketplace with advanced seller tools and automated commission management.",
+    "description": "Built a sophisticated multi-vendor marketplace platform for RetailMax, enabling multiple sellers to manage their products, inventory, and orders through a unified platform. The system includes seller onboarding, product catalog management, order processing, payment distribution, commission tracking, and comprehensive analytics for both marketplace operators and individual vendors. Features advanced search, recommendation engine, and integrated marketing tools.",
+    "category": "E-commerce Platform",
+    "type": "Marketplace",
+    "status": "In Development",
+    "featured": false,
+    "clientName": "RetailMax",
+    "clientId": 8,
+    "startDate": "2024-11-01T00:00:00Z",
+    "endDate": "2025-04-30T00:00:00Z",
+    "launchDate": null,
+    "projectUrl": null,
+    "githubUrl": "https://github.com/johndoe/retailmax-marketplace",
+    "caseStudyUrl": null,
+    "images": [
+      {
+        "url": "/images/projects/retailmax/marketplace.jpg",
+        "alt": "Marketplace Homepage",
+        "caption": "Multi-vendor marketplace with advanced filtering and search",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/projects/retailmax/seller-dashboard.jpg",
+        "alt": "Seller Dashboard",
+        "caption": "Comprehensive seller dashboard with sales analytics"
+      },
+      {
+        "url": "/images/projects/retailmax/admin-panel.jpg",
+        "alt": "Admin Management Panel",
+        "caption": "Marketplace administration with vendor and order management"
+      },
+      {
+        "url": "/images/projects/retailmax/mobile.jpg",
+        "alt": "Mobile Shopping Experience",
+        "caption": "Responsive mobile interface for seamless shopping"
+      }
+    ],
+    "technologies": [
+      "Laravel",
+      "PHP",
+      "Vue.js",
+      "MySQL",
+      "Redis",
+      "Elasticsearch",
+      "Stripe Connect",
+      "PayPal Marketplace",
+      "AWS",
+      "Docker",
+      "PHPUnit"
+    ],
+    "features": [
+      "Multi-vendor seller onboarding and verification",
+      "Advanced product catalog with variant management",
+      "Integrated payment processing with automatic commission splits",
+      "Order management system for vendors and marketplace",
+      "Real-time inventory tracking across multiple sellers",
+      "Advanced search with filters and faceted navigation",
+      "Seller analytics dashboard with sales reporting",
+      "Review and rating system for products and sellers",
+      "Integrated marketing tools and promotional campaigns",
+      "Mobile-responsive design with PWA capabilities"
+    ],
+    "challenges": [
+      "Managing complex payment flows with multiple vendors",
+      "Ensuring fair and transparent commission calculations",
+      "Building scalable search and recommendation systems",
+      "Handling inventory synchronization across multiple sellers"
+    ],
+    "solutions": [
+      "Implemented Stripe Connect for automated payment distribution",
+      "Built transparent commission engine with detailed reporting",
+      "Used Elasticsearch for fast, relevant search results",
+      "Created real-time inventory management with conflict resolution"
+    ],
+    "expectedResults": [
+      "Support for 500+ active vendors",
+      "Process 10,000+ orders monthly",
+      "Achieve 95% payment processing accuracy",
+      "Reduce marketplace operational overhead by 60%"
+    ],
+    "tags": [ "Marketplace", "Multi-vendor", "E-commerce", "Laravel", "Payment Processing" ],
+    "difficulty": "Expert",
+    "teamSize": 5,
+    "budget": "$95,000",
+    "testimonialId": 8,
+    "milestones": [
+      {
+        "name": "Vendor Onboarding System",
+        "dueDate": "2024-12-15T00:00:00Z",
+        "status": "Completed",
+        "description": "Complete vendor registration and verification process"
+      },
+      {
+        "name": "Product Catalog Management",
+        "dueDate": "2025-01-15T00:00:00Z",
+        "status": "In Progress",
+        "description": "Advanced product management with variants and inventory"
+      },
+      {
+        "name": "Payment and Commission System",
+        "dueDate": "2025-02-15T00:00:00Z",
+        "status": "Planned",
+        "description": "Automated payment processing and commission distribution"
+      },
+      {
+        "name": "Search and Recommendation Engine",
+        "dueDate": "2025-03-15T00:00:00Z",
+        "status": "Planned",
+        "description": "Advanced search functionality with AI recommendations"
+      },
+      {
+        "name": "Launch and Testing",
+        "dueDate": "2025-04-30T00:00:00Z",
+        "status": "Planned",
+        "description": "Beta launch with initial vendor partners"
+      }
+    ],
+    "progress": 35,
+    "createdAt": "2024-11-01T08:00:00Z",
+    "updatedAt": "2024-12-15T16:30:00Z",
+    "isActive": true
+  }
+]
+      "Handling high traffic volumes during flash sales",
+      "Integrating with legacy inventory management system",
+      "Ensuring PCI DSS compliance for payment processing",
+      "Optimizing database queries for large product catalogs"
+    ],
+    "solutions": [
+      "Implemented Redis caching and CDN for improved performance",
+      "Built robust API middleware for legacy system integration",
+      "Followed security best practices and obtained PCI DSS certification",
+      "Optimized MongoDB queries and implemented database indexing"
+    ],
+    "results": [
+      "300% increase in online sales within 3 months",
+      "50% reduction in page load times",
+      "99.9% uptime achievement",
+      "40% increase in mobile conversions",
+      "95% customer satisfaction score"
+    ],
+    "tags": ["E-commerce", "React", "Node.js", "MongoDB", "AWS", "Payment Integration"],
+    "difficulty": "Expert",
+    "teamSize": 4,
+    "budget": "$75,000",
+    "testimonialId": 1,
+    "awards": [
+      "Best E-commerce Solution 2024 - TechCrunch Awards",
+      "Excellence in Web Development - Digital Agency Awards"
+    ],
+    "metrics": {
+      "performance": {
+        "pagespeedScore": 95,
+        "gtmetrixGrade": "A",
+        "loadTime": "1.2s",
+        "uptime": "99.9%"
+      },
+      "business": {
+        "conversionRate": "3.8%",
+        "bounceRate": "25%",
+        "averageOrderValue": "$120",
+        "monthlyTransactions": 15000
+      }
+    },
+    "createdAt": "2024-08-20T10:00:00Z",
+    "updatedAt": "2024-12-15T14:30:00Z",
+    "isActive": true
+  },
+  {
+    "id": 2,
+    "title": "DataFlow Mobile Application",
+    "slug": "dataflow-mobile-app",
+    "shortDescription": "Cross-platform mobile app for data visualization and real-time analytics with offline capabilities.",
+    "description": "Created a sophisticated mobile application for DataFlow Solutions using React Native, enabling users to visualize complex data sets, create custom dashboards, and access real-time analytics on the go. The app features offline data synchronization, push notifications, biometric authentication, and seamless integration with the company's existing cloud infrastructure. Deployed to both iOS App Store and Google Play Store with 4.8+ star ratings.",
+    "category": "Mobile Development",
+    "type": "Data Analytics",
+    "status": "Completed",
+    "featured": true,
+    "clientName": "DataFlow Solutions",
+    "clientId": 2,
+    "startDate": "2024-01-15T00:00:00Z",
+    "endDate": "2024-06-30T00:00:00Z",
+    "launchDate": "2024-07-10T00:00:00Z",
+    "projectUrl": "https://apps.apple.com/app/dataflow-analytics",
+    "githubUrl": "https://github.com/johndoe/dataflow-mobile",
+    "caseStudyUrl": "/work/case-studies/dataflow-mobile",
+    "images": [
+      {
+        "url": "/images/projects/dataflow/hero.jpg",
+        "alt": "DataFlow Mobile App Interface",
+        "caption": "Intuitive dashboard with real-time data visualization",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/projects/dataflow/charts.jpg",
+        "alt": "Interactive Charts and Graphs",
+        "caption": "Dynamic charts with touch interactions and drill-down capabilities"
+      },
+      {
+        "url": "/images/projects/dataflow/dashboard.jpg",
+        "alt": "Customizable Dashboard",
+        "caption": "User-customizable dashboard with drag-and-drop widgets"
+      },
+      {
+        "url": "/images/projects/dataflow/offline.jpg",
+        "alt": "Offline Mode",
+        "caption": "Seamless offline data access and synchronization"
+      }
+    ],
+    "technologies": [
+      "React Native", "TypeScript", "Redux Toolkit", "React Query", "D3.js",
+      "Victory Charts", "SQLite", "Firebase", "Push Notifications", "Biometric Auth",
+      "Jest", "Detox", "Fastlane", "CodePush"
+    ],
+    "features": [
+      "Cross-platform compatibility (iOS and Android)",
+      "Real-time data visualization with interactive charts",
+      "Offline data synchronization and caching",
+      "Biometric authentication (Face ID, Touch ID, Fingerprint)",
+      "Push notifications for data alerts and updates",
+      "Customizable dashboards with drag-and-drop widgets",
+      "Export functionality (PDF, Excel, PNG)",
+      "Dark mode and accessibility support",
+      "Multi-tenant architecture",
+      "Advanced filtering and search capabilities"
+    ],
+    "challenges": [
+      "Optimizing performance for large datasets on mobile devices",
+      "Implementing reliable offline-first architecture",
+      "Ensuring consistent UI/UX across iOS and Android platforms",
+      "Managing complex state synchronization between local and remote data"
+    ],
+    "solutions": [
+      "Implemented data virtualization and pagination for large datasets",
+      "Built robust offline-first architecture with SQLite and smart sync",
+      "Used platform-specific components where necessary while maintaining code reuse",
+      "Developed comprehensive state management with Redux Toolkit and React Query"
+    ],
+    "results": [
+      "300% increase in user engagement compared to web version",
+      "4.8+ star rating on both App Store and Google Play",
+      "50,000+ downloads in first 3 months",
+      "85% user retention rate after 30 days",
+      "40% increase in daily active users"
+    ],
+    "tags": ["Mobile", "React Native", "Data Visualization", "Offline-First", "Cross-Platform"],
+    "difficulty": "Expert",
+    "teamSize": 3,
+    "budget": "$60,000",
+    "testimonialId": 2,
+    "awards": [
+      "Best Mobile App 2024 - Mobile Excellence Awards",
+      "Innovation in Data Visualization - App Design Awards"
+    ],
+    "metrics": {
+      "performance": {
+        "appStartupTime": "0.8s",
+        "crashRate": "0.02%",
+        "averageRating": 4.8,
+        "memoryUsage": "45MB"
+      },
+      "business": {
+        "dailyActiveUsers": 12000,
+        "sessionDuration": "8.5min",
+        "retentionRate30Day": "85%",
+        "storeRanking": 15
+      }
+    },
+    "createdAt": "2024-07-10T09:00:00Z",
+    "updatedAt": "2024-12-10T16:45:00Z",
+    "isActive": true
+  },
+  {
+    "id": 3,
+    "title": "Creative Agency Portfolio Website",
+    "slug": "creative-agency-portfolio",
+    "shortDescription": "Award-winning portfolio website with stunning animations, interactive galleries, and seamless user experience.",
+    "description": "Designed and developed a visually striking portfolio website for Creative Agency Co., featuring cutting-edge animations, interactive project galleries, and immersive user experiences. Built with Next.js and Framer Motion, the site showcases the agency's creative work through smooth transitions, parallax scrolling, and dynamic content loading. The website achieved a 250% increase in lead generation and won multiple design awards for its innovative approach to web design.",
+    "category": "Web Design & Development",
+    "type": "Portfolio",
+    "status": "Completed",
+    "featured": true,
+    "clientName": "Creative Agency Co.",
+    "clientId": 3,
+    "startDate": "2024-05-01T00:00:00Z",
+    "endDate": "2024-09-15T00:00:00Z",
+    "launchDate": "2024-09-20T00:00:00Z",
+    "projectUrl": "https://creativeagency.com",
+    "githubUrl": "https://github.com/johndoe/creative-agency-portfolio",
+    "caseStudyUrl": "/work/case-studies/creative-agency-portfolio",
+    "images": [
+      {
+        "url": "/images/projects/creative-agency/hero.jpg",
+        "alt": "Creative Agency Homepage",
+        "caption": "Immersive hero section with dynamic typography and animations",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/projects/creative-agency/gallery.jpg",
+        "alt": "Interactive Project Gallery",
+        "caption": "Filterable project gallery with smooth hover effects"
+      },
+      {
+        "url": "/images/projects/creative-agency/about.jpg",
+        "alt": "About Section with Team",
+        "caption": "Creative team showcase with parallax scrolling"
+      },
+      {
+        "url": "/images/projects/creative-agency/contact.jpg",
+        "alt": "Contact Form",
+        "caption": "Engaging contact form with micro-interactions"
+      }
+    ],
+    "technologies": [
+      "Next.js", "React", "TypeScript", "Framer Motion", "Three.js", "GSAP",
+      "Tailwind CSS", "Sanity CMS", "Vercel", "Lottie", "WebGL", "Intersection Observer"
+    ],
+    "features": [
+      "Stunning animations and micro-interactions",
+      "Interactive 3D elements using Three.js",
+      "Parallax scrolling and smooth transitions",
+      "Dynamic project filtering and search",
+      "Headless CMS integration for easy content management",
+      "Advanced image optimization and lazy loading",
+      "Custom cursor and hover effects",
+      "Dark/light mode toggle",
+      "Optimized for all devices and screen sizes",
+      "SEO optimized with structured data"
+    ],
+    "challenges": [
+      "Balancing visual appeal with performance optimization",
+      "Creating smooth animations that work across all devices",
+      "Implementing complex scroll-triggered animations",
+      "Managing large image assets and optimization"
+    ],
+    "solutions": [
+      "Implemented smart loading strategies and code splitting",
+      "Used Intersection Observer for performance-efficient scroll animations",
+      "Created custom hooks for reusable animation logic",
+      "Integrated advanced image optimization with Next.js Image component"
+    ],
+    "results": [
+      "250% increase in lead generation within 2 months",
+      "95+ PageSpeed Insights score",
+      "60% increase in average session duration",
+      "90% reduction in bounce rate",
+      "Featured in 5+ design showcases and blogs"
+    ],
+    "tags": ["Web Design", "Animations", "Next.js", "Three.js", "Portfolio", "Creative"],
+    "difficulty": "Expert",
+    "teamSize": 2,
+    "budget": "$35,000",
+    "testimonialId": 3,
+    "awards": [
+      "Site of the Day - Awwwards",
+      "CSS Design Awards - Website of the Day",
+      "FWA - Site of the Day",
+      "Best Portfolio Design 2024 - Design Awards"
+    ],
+    "metrics": {
+      "performance": {
+        "pagespeedScore": 97,
+        "firstContentfulPaint": "0.9s",
+        "largestContentfulPaint": "1.3s",
+        "cumulativeLayoutShift": "0.05"
+      },
+      "business": {
+        "leadIncrease": "250%",
+        "sessionDuration": "4.2min",
+        "bounceRate": "18%",
+        "pageViews": 25000
+      }
+    },
+    "createdAt": "2024-09-20T11:00:00Z",
+    "updatedAt": "2024-12-08T13:20:00Z",
+    "isActive": true
+  },
+  {
+    "id": 4,
+    "title": "Custom CRM System for LogiTech",
+    "slug": "logitech-crm-system",
+    "shortDescription": "Enterprise-grade CRM solution with advanced automation, reporting, and seamless third-party integrations.",
+    "description": "Developed a comprehensive Customer Relationship Management system for LogiTech Systems, featuring advanced lead management, automated workflows, detailed analytics, and seamless integrations with existing business tools. Built with .NET Core and Angular, the system includes features such as contact management, deal tracking, email automation, custom reporting dashboards, and integration with popular tools like Salesforce, Mailchimp, and Slack. The solution has streamlined their sales process and improved team productivity by 40%.",
+    "category": "Enterprise Software",
+    "type": "CRM",
+    "status": "Completed",
+    "featured": false,
+    "clientName": "LogiTech Systems",
+    "clientId": 4,
+    "startDate": "2023-09-01T00:00:00Z",
+    "endDate": "2024-03-15T00:00:00Z",
+    "launchDate": "2024-03-20T00:00:00Z",
+    "projectUrl": "https://crm.logitech-sys.com",
+    "caseStudyUrl": "/work/case-studies/logitech-crm",
+    "images": [
+      {
+        "url": "/images/projects/logitech/dashboard.jpg",
+        "alt": "CRM Dashboard Overview",
+        "caption": "Comprehensive dashboard with key metrics and quick actions",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/projects/logitech/contacts.jpg",
+        "alt": "Contact Management Interface",
+        "caption": "Advanced contact management with detailed profiles"
+      },
+      {
+        "url": "/images/projects/logitech/pipeline.jpg",
+        "alt": "Sales Pipeline View",
+        "caption": "Visual sales pipeline with drag-and-drop functionality"
+      },
+      {
+        "url": "/images/projects/logitech/reports.jpg",
+        "alt": "Analytics and Reporting",
+        "caption": "Custom reports and analytics dashboard"
+      }
+    ],
+    "technologies": [
+      ".NET Core", "C#", "Angular", "TypeScript", "SQL Server", "Entity Framework",
+      "SignalR", "Redis", "Azure", "Docker", "Nginx", "xUnit", "Swagger"
+    ],
+    "features": [
+      "Comprehensive contact and lead management",
+      "Visual sales pipeline with drag-and-drop",
+      "Automated email campaigns and follow-ups",
+      "Custom reporting and analytics dashboard",
+      "Third-party integrations (Salesforce, Mailchimp, Slack)",
+      "Real-time notifications and updates",
+      "Role-based access control and permissions",
+      "Advanced search and filtering capabilities",
+      "Mobile-responsive design",
+      "Data import/export functionality"
+    ],
+    "challenges": [
+      "Integrating with multiple third-party APIs and legacy systems",
+      "Handling large volumes of customer data efficiently",
+      "Creating flexible reporting system for diverse business needs",
+      "Ensuring data security and compliance with privacy regulations"
+    ],
+    "solutions": [
+      "Built robust API middleware with proper error handling and retry logic",
+      "Implemented efficient database design with proper indexing and caching",
+      "Created dynamic report builder with customizable templates",
+      "Implemented comprehensive security measures including encryption and audit trails"
+    ],
+    "results": [
+      "40% improvement in sales team productivity",
+      "65% reduction in manual data entry tasks",
+      "30% increase in lead conversion rates",
+      "50% faster report generation",
+      "99.8% system uptime achievement"
+    ],
+    "tags": ["CRM", ".NET Core", "Angular", "Enterprise", "Integration", "Analytics"],
+    "difficulty": "Expert",
+    "teamSize": 5,
+    "budget": "$120,000",
+    "testimonialId": 4,
+    "metrics": {
+      "performance": {
+        "responseTime": "0.3s",
+        "uptime": "99.8%",
+        "concurrentUsers": 500,
+        "dataProcessingSpeed": "10,000 records/min"
+      },
+      "business": {
+        "productivityIncrease": "40%",
+        "leadConversionIncrease": "30%",
+        "manualTaskReduction": "65%",
+        "userSatisfactionScore": "4.6/5"
+      }
+    },
+    "createdAt": "2024-03-20T08:00:00Z",
+    "updatedAt": "2024-11-15T10:30:00Z",
+    "isActive": true
+  },
+  {
+    "id": 5,
+    "title": "InnovateLab SaaS Platform",
+    "slug": "innovatelab-saas-platform",
+    "shortDescription": "Scalable multi-tenant SaaS platform with microservices architecture and comprehensive analytics.",
+    "description": "Architected and developed a robust SaaS platform for InnovateLab, featuring microservices architecture, multi-tenant design, and comprehensive business intelligence tools. The platform enables businesses to manage their operations, track performance metrics, and collaborate effectively. Built with modern cloud-native technologies including containerization, auto-scaling, and distributed caching. The solution serves over 1,000 organizations and processes millions of transactions monthly.",
+    "category": "SaaS Development",
+    "type": "Platform",
+    "status": "Completed",
+    "featured": false,
+    "clientName": "InnovateLab",
+    "clientId": 5,
+    "startDate": "2024-02-01T00:00:00Z",
+    "endDate": "2024-10-30T00:00:00Z",
+    "launchDate": "2024-11-01T00:00:00Z",
+    "projectUrl": "https://platform.innovatelab.co",
+    "caseStudyUrl": "/work/case-studies/innovatelab-saas",
+    "images": [
+      {
+        "url": "/images/projects/innovatelab/platform.jpg",
+        "alt": "SaaS Platform Dashboard",
+        "caption": "Modern dashboard with comprehensive business metrics",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/projects/innovatelab/analytics.jpg",
+        "alt": "Analytics Interface",
+        "caption": "Advanced analytics with customizable charts and reports"
+      },
+      {
+        "url": "/images/projects/innovatelab/collaboration.jpg",
+        "alt": "Team Collaboration Tools",
+        "caption": "Real-time collaboration features and team management"
+      },
+      {
+        "url": "/images/projects/innovatelab/architecture.jpg",
+        "alt": "System Architecture Diagram",
+        "caption": "Microservices architecture with cloud deployment"
+      }
+    ],
+    "technologies": [
+      "Node.js", "React", "TypeScript", "Microservices", "Docker", "Kubernetes",
+      "PostgreSQL", "Redis", "RabbitMQ", "Elasticsearch", "Grafana", "Prometheus",
+      "Azure", "Terraform", "Jest", "Cypress"
+    ],
+    "features": [
+      "Multi-tenant architecture with data isolation",
+      "Microservices-based scalable backend",
+      "Real-time collaboration and communication tools",
+      "Advanced business intelligence and reporting",
+      "Automated billing and subscription management",
+      "API-first design with comprehensive documentation",
+      "Role-based access control and organization management",
+      "Integrated notification system (email, SMS, push)",
+      "White-label customization options",
+      "Advanced search and filtering across all modules"
+    ],
+    "challenges": [
+      "Designing scalable multi-tenant architecture",
+      "Ensuring data isolation and security across tenants",
+      "Managing complex microservices communication",
+      "Implementing efficient real-time collaboration features"
+    ],
+    "solutions": [
+      "Implemented tenant-aware data architecture with proper isolation",
+      "Built comprehensive security framework with JWT and RBAC",
+      "Used event-driven architecture with message queues for service communication",
+      "Leveraged WebSocket connections and operational transformation for real-time features"
+    ],
+    "results": [
+      "1,000+ organizations onboarded within 6 months",
+      "99.95% platform uptime achieved",
+      "Processes 5M+ transactions monthly",
+      "Average response time under 200ms",
+      "95% customer satisfaction score"
+    ],
+    "tags": ["SaaS", "Microservices", "Multi-tenant", "Cloud", "Analytics", "Scalable"],
+    "difficulty": "Expert",
+    "teamSize": 8,
+    "budget": "$200,000",
+    "testimonialId": 5,
+    "metrics": {
+      "performance": {
+        "uptime": "99.95%",
+        "responseTime": "180ms",
+        "throughput": "50,000 req/min",
+        "autoScaling": "0-1000 instances"
+      },
+      "business": {
+        "monthlyTransactions": "5,000,000+",
+        "activeOrganizations": 1000,
+        "customerSatisfaction": "95%",
+        "monthlyRecurringRevenue": "$500K+"
+      }
+    },
+    "createdAt": "2024-11-01T10:00:00Z",
+    "updatedAt": "2024-12-12T15:15:00Z",
+    "isActive": true
+  },
+  {
+    "id": 6,
+    "title": "Healthcare Management System",
+    "slug": "healthcare-management-system",
+    "shortDescription": "HIPAA-compliant healthcare management platform with patient records, appointment scheduling, and telehealth integration.",
+    "description": "Developed a comprehensive healthcare management system for Healthcare Plus, ensuring full HIPAA compliance while providing intuitive patient management, appointment scheduling, electronic health records (EHR), and integrated telehealth capabilities. The system features role-based access for different healthcare professionals, automated appointment reminders, prescription management, and secure patient communication. Built with security-first approach and includes audit trails, data encryption, and compliance reporting.",
+    "category": "Healthcare Software",
+    "type": "Healthcare",
+    "status": "Completed",
+    "featured": false,
+    "clientName": "Healthcare Plus",
+    "clientId": 6,
+    "startDate": "2023-06-01T00:00:00Z",
+    "endDate": "2024-02-28T00:00:00Z",
+    "launchDate": "2024-03-01T00:00:00Z",
+    "projectUrl": "https://portal.healthcareplus.org",
+    "caseStudyUrl": "/work/case-studies/healthcare-management",
+    "images": [
+      {
+        "url": "/images/projects/healthcare/dashboard.jpg",
+        "alt": "Healthcare Dashboard",
+        "caption": "Comprehensive healthcare dashboard with patient overview",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/projects/healthcare/ehr.jpg",
+        "alt": "Electronic Health Records",
+        "caption": "Secure and intuitive electronic health records interface"
+      },
+      {
+        "url": "/images/projects/healthcare/appointments.jpg",
+        "alt": "Appointment Scheduling",
+        "caption": "Advanced appointment scheduling with calendar integration"
+      },
+      {
+        "url": "/images/projects/healthcare/telehealth.jpg",
+        "alt": "Telehealth Integration",
+        "caption": "Integrated telehealth platform for remote consultations"
+      }
+    ],
+    "technologies": [
+      "Python", "Django", "React", "PostgreSQL", "Redis", "Celery",
+      "WebRTC", "Docker", "AWS", "HIPAA Compliance", "HL7 FHIR", "OAuth 2.0"
+    ],
+    "features": [
+      "HIPAA-compliant patient data management",
+      "Electronic Health Records (EHR) with templates",
+      "Appointment scheduling and calendar management",
+      "Integrated telehealth video consultations",
+      "Prescription management and e-prescribing",
+      "Automated appointment reminders (SMS, email)",
+      "Billing and insurance claim processing",
+      "Secure patient-provider messaging",
+      "Comprehensive audit trails and compliance reporting",
+      "Multi-location and multi-provider support"
+    ],
+    "challenges": [
+      "Ensuring complete HIPAA compliance and data security",
+      "Integrating with existing healthcare systems and standards",
+      "Building reliable telehealth functionality",
+      "Managing complex healthcare workflows and regulations"
+    ],
+    "solutions": [
+      "Implemented comprehensive security framework with end-to-end encryption",
+      "Built HL7 FHIR compliant APIs for seamless integration",
+      "Developed robust WebRTC-based telehealth solution with fallback options",
+      "Created flexible workflow engine to accommodate various healthcare processes"
+    ],
+    "results": [
+      "100% HIPAA compliance certification achieved",
+      "50% reduction in appointment no-shows",
+      "75% improvement in patient data accessibility",
+      "40% increase in patient satisfaction scores",
+      "30% reduction in administrative overhead"
+    ],
+    "tags": ["Healthcare", "HIPAA", "EHR", "Telehealth", "Python", "Compliance"],
+    "difficulty": "Expert",
+    "teamSize": 6,
+    "budget": "$150,000",
+    "testimonialId": 6,
+    "certifications": [
+      "HIPAA Compliance Certification",
+      "SOC 2 Type II Compliance",
+      "Healthcare Security Standards"
+    ],
+    "metrics": {
+      "performance": {
+        "uptime": "99.9%",
+        "responseTime": "0.4s",
+        "dataEncryption": "AES-256",
+        "auditLogRetention": "7 years"
+      },
+      "business": {
+        "patientRecords": "50,000+",
+        "appointmentNoShowReduction": "50%",
+        "patientSatisfactionIncrease": "40%",
+        "administrativeEfficiency": "30%"
+      }
+    },
+    "createdAt": "2024-03-01T09:00:00Z",
+    "updatedAt": "2024-11-20T12:40:00Z",
+    "isActive": true
+  },
+  {
+    "id": 7,
+    "title": "GreenTech Startup MVP",
+    "slug": "greentech-startup-mvp",
+    "shortDescription": "Rapid MVP development for environmental tech startup with investor-ready features and scalable architecture.",
+    "description": "Developed a Minimum Viable Product (MVP) for GreenTech Innovations, an environmental technology startup focused on carbon footprint tracking and sustainability management. The MVP features user onboarding, carbon footprint calculation, sustainability goal setting, progress tracking, and basic reporting. Built with a focus on rapid development, user feedback integration, and scalable architecture to support future growth. The MVP successfully helped the startup secure Series A funding.",
+    "category": "Startup MVP",
+    "type": "Environmental Tech",
+    "status": "Completed",
+    "featured": false,
+    "clientName": "GreenTech Innovations",
+    "clientId": 7,
+    "startDate": "2024-10-01T00:00:00Z",
+    "endDate": "2024-12-15T00:00:00Z",
+    "launchDate": "2024-12-20T00:00:00Z",
+    "projectUrl": "https://app.greentech.start",
+    "githubUrl": "https://github.com/johndoe/greentech-mvp",
+    "caseStudyUrl": "/work/case-studies/greentech-mvp",
+    "images": [
+      {
+        "url": "/images/projects/greentech/onboarding.jpg",
+        "alt": "User Onboarding Flow",
+        "caption": "Intuitive onboarding process with sustainability assessment",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/projects/greentech/dashboard.jpg",
+        "alt": "Carbon Footprint Dashboard",
+        "caption": "Clean dashboard showing carbon footprint metrics and trends"
+      },
+      {
+        "url": "/images/projects/greentech/goals.jpg",
+        "alt": "Sustainability Goals",
+        "caption": "Goal setting and progress tracking interface"
+      },
+      {
+        "url": "/images/projects/greentech/insights.jpg",
+        "alt": "Environmental Insights",
+        "caption": "Personalized insights and recommendations for sustainability"
+      }
+    ],
+    "technologies": [
+      "Vue.js", "Nuxt.js", "Node.js", "MongoDB", "Stripe", "Vercel",
+      "Tailwind CSS", "Chart.js", "PWA", "Firebase Auth"
+    ],
+    "features": [
+      "User registration and profile management",
+      "Carbon footprint calculation and tracking",
+      "Sustainability goal setting and monitoring",
+      "Progress visualization with charts and metrics",
+      "Personalized recommendations for reducing carbon footprint",
+      "Basic social features and community challenges",
+      "Integration with environmental data APIs",
+      "Mobile-responsive Progressive Web App",
+      "Basic subscription and payment processing",
+      "Analytics and user behavior tracking"
+    ],
+    "challenges": [
