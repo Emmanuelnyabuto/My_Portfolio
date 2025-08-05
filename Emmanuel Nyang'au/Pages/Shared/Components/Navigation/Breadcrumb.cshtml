@@ -1,0 +1,83 @@
+@model PortfolioSite.Pages.Shared.Components.Navigation.NavigationViewModel
+
+@if (Model.HasBreadcrumbs)
+{
+<nav class="breadcrumb-navigation bg-gray-50 border-b border-gray-200 py-3"
+     id="@Model.ComponentId"
+     data-component="breadcrumb"
+     aria-label="Breadcrumb navigation">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ol class="flex items-center space-x-2 text-sm" role="list">
+            @foreach (var (breadcrumb, index) in Model.Breadcrumbs.Select((b, i) => (b, i)))
+                {
+            <li class="flex items-center" role="listitem">
+                @if (index > 0)
+                        {
+                            <!-- Separator -->
+                <svg class="flex-shrink-0 h-5 w-5 text-gray-300 mr-2" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                </svg>
+                        }
+
+                @if (breadcrumb.IsClickable)
+                        {
+                <a href="@breadcrumb.Url"
+                   class="breadcrumb-link text-gray-500 hover:text-gray-700 transition-colors duration-200 flex items-center @breadcrumb.CssClass"
+                   data-analytics-action="breadcrumb_click"
+                   data-analytics-label="@breadcrumb.Title">
+
+                    @if (!string.IsNullOrEmpty(breadcrumb.Icon))
+                                {
+                    <i class="@breadcrumb.Icon mr-1" aria-hidden="true"></i>
+                                }
+
+                    <span>@breadcrumb.Title</span>
+                </a>
+                        }
+                        else
+                        {
+                <span class="breadcrumb-current text-gray-900 font-medium flex items-center @breadcrumb.CssClass"
+                      aria-current="page">
+
+                    @if (!string.IsNullOrEmpty(breadcrumb.Icon))
+                                {
+                    <i class="@breadcrumb.Icon mr-1" aria-hidden="true"></i>
+                                }
+
+                    <span>@breadcrumb.Title</span>
+                </span>
+                        }
+            </li>
+                }
+        </ol>
+    </div>
+</nav>
+
+ <!-- Structured Data for Breadcrumbs -->
+<script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "BreadcrumbList",
+        "itemListElement": [
+            @for (int i = 0; i < Model.Breadcrumbs.Count; i++)
+            {
+                var breadcrumb = Model.Breadcrumbs[i];
+                <text>{
+                    "@@type": "ListItem",
+                    "position": @(i + 1),
+                    "name": "@breadcrumb.Title",
+                    @if (breadcrumb.IsClickable)
+                    {
+                        <text>"item": "@(Request.Scheme)://@(Request.Host)@breadcrumb.Url"</text>
+                    }
+                }</text>
+                if (i < Model.Breadcrumbs.Count - 1)
+                {
+                    <text>,</text>
+                }
+            }
+        ]
+    }
+</script>
+}

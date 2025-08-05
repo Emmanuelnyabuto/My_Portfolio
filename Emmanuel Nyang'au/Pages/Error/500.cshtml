@@ -1,7 +1,200 @@
 @page
-@model 500Model
+@model PortfolioSite.Pages.Error._500Model
 @{
-    ViewData["Title"] = "500";
+    ViewData["Title"] = "Server Error";
+    ViewData["Description"] = "An internal server error occurred while processing your request.";
+    ViewData["NoIndex"] = true;
+    ViewData["CurrentPage"] = "Error";
+    Layout = "_Layout";
 }
 
-<h1>@ViewData["Title"]</h1>
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-red-50 to-orange-100 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8 text-center">
+        <!-- Error Illustration -->
+        <div class="mb-8">
+            <div class="mx-auto h-32 w-32 text-red-600 mb-6">
+                <svg class="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.464 0L4.35 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                </svg>
+            </div>
+
+            <!-- 500 Animation -->
+            <div class="text-8xl font-bold text-gray-900 mb-4 animate-pulse">
+                500
+            </div>
+        </div>
+
+        <!-- Error Content -->
+        <div class="space-y-6">
+            <h1 class="text-3xl font-bold text-gray-900 sm:text-4xl">
+                Server Error
+            </h1>
+
+            <p class="text-lg text-gray-600 max-w-lg mx-auto">
+                Oops! Something went wrong on our end. Our servers are having a temporary hiccup,
+                but don't worry - we're on it!
+            </p>
+
+            <!-- Error Details (Development Only) -->
+            @if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
+            {
+            <div class="bg-red-50 border border-red-200 rounded-lg p-6 text-left">
+                <h3 class="text-red-800 font-semibold mb-2">Development Information:</h3>
+                @if (Model?.ErrorMessage != null)
+                    {
+                <p class="text-red-700 text-sm mb-2"><strong>Error:</strong> @Model.ErrorMessage</p>
+                    }
+                @if (Model?.RequestId != null)
+                    {
+                <p class="text-red-700 text-sm"><strong>Request ID:</strong> @Model.RequestId</p>
+                    }
+            </div>
+            }
+
+            <!-- What Happened -->
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mt-8">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">What happened?</h2>
+                <div class="text-left space-y-3 text-gray-600">
+                    <p class="flex items-start">
+                        <svg class="w-5 h-5 text-red-500 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                        </svg>
+                        An unexpected error occurred while processing your request
+                    </p>
+                    <p class="flex items-start">
+                        <svg class="w-5 h-5 text-blue-500 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                        </svg>
+                        Our team has been automatically notified
+                    </p>
+                    <p class="flex items-start">
+                        <svg class="w-5 h-5 text-green-500 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        We're working to fix this issue as quickly as possible
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8">
+                <button onclick="location.reload()"
+                        class="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white font-medium py-3 px-6 rounded-lg transition-all duration-200 hover:shadow-lg hover:scale-105 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
+                    <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    Try Again
+                </button>
+
+                <a href="/"
+                   class="w-full sm:w-auto bg-gray-100 hover:bg-gray-200 text-gray-900 font-medium py-3 px-6 rounded-lg transition-all duration-200 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2">
+                    <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    Back to Home
+                </a>
+            </div>
+
+            <!-- Contact Support -->
+            <div class="bg-gray-50 rounded-lg p-6 mt-8">
+                <h3 class="text-lg font-semibold text-gray-900 mb-3">Still need help?</h3>
+                <p class="text-gray-600 mb-4">
+                    If the problem persists, please don't hesitate to reach out.
+                    Include the error details below if possible.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <a href="/Contact"
+                       class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-blue-600 bg-blue-100 hover:bg-blue-200 transition-colors">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        Contact Support
+                    </a>
+                    <a href="mailto:hello@yoursite.com?subject=Server Error Report&body=Error occurred at: @DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss") UTC%0ARequest ID: @(Model?.RequestId ?? "Unknown")"
+                       class="inline-flex items-center justify-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.464 0L4.35 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                        </svg>
+                        Report Error
+                    </a>
+                </div>
+            </div>
+
+            <!-- Error Reference -->
+            @if (Model?.RequestId != null)
+            {
+            <div class="text-xs text-gray-400 mt-6">
+                <p>Error Reference: @Model.RequestId</p>
+                <p>Time: @DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss") UTC</p>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Track server error for analytics
+        if (typeof gtag !== 'undefined') {
+            gtag('event', 'server_error', {
+                'error_code': '500',
+                'page_location': window.location.href,
+                'error_id': '@(Model?.RequestId ?? "unknown")'
+            });
+        }
+
+        // Auto-retry mechanism (optional)
+        let retryCount = 0;
+        const maxRetries = 3;
+
+        function autoRetry() {
+            if (retryCount < maxRetries && navigator.onLine) {
+                retryCount++;
+                console.log(`Auto-retry attempt ${retryCount}/${maxRetries}`);
+
+                setTimeout(() => {
+                    location.reload();
+                }, 5000 * retryCount); // Exponential backoff
+            }
+        }
+
+        // Uncomment the line below to enable auto-retry
+        // autoRetry();
+
+        // Add interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const illustration = document.querySelector('.text-red-600');
+            if (illustration) {
+                illustration.addEventListener('mouseenter', function() {
+                    this.classList.add('animate-bounce');
+                });
+                illustration.addEventListener('mouseleave', function() {
+                    this.classList.remove('animate-bounce');
+                });
+            }
+
+            // Add connection status monitoring
+            window.addEventListener('online', function() {
+                const connectionStatus = document.createElement('div');
+                connectionStatus.className = 'fixed top-4 right-4 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg z-50';
+                connectionStatus.textContent = 'Connection restored';
+                document.body.appendChild(connectionStatus);
+
+                setTimeout(() => {
+                    connectionStatus.remove();
+                }, 3000);
+            });
+
+            window.addEventListener('offline', function() {
+                const connectionStatus = document.createElement('div');
+                connectionStatus.className = 'fixed top-4 right-4 bg-red-500 text-white px-4 py-2 rounded-lg shadow-lg z-50';
+                connectionStatus.textContent = 'Connection lost';
+                document.body.appendChild(connectionStatus);
+
+                setTimeout(() => {
+                    connectionStatus.remove();
+                }, 5000);
+            });
+        });
+    </script>
+}

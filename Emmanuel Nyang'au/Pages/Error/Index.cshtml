@@ -1,7 +1,350 @@
 @page
-@model IndexModel
+@model PortfolioSite.Pages.Error.IndexModel
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Error";
+    ViewData["Description"] = "An error occurred while processing your request.";
+    ViewData["NoIndex"] = true;
+    ViewData["CurrentPage"] = "Error";
+    Layout = "_Layout";
+
+    var statusCode = Model?.StatusCode ?? 500;
+    var errorTitle = statusCode switch {
+        400 => "Bad Request",
+        401 => "Unauthorized",
+        403 => "Forbidden",
+        404 => "Not Found",
+        500 => "Server Error",
+        502 => "Bad Gateway",
+        503 => "Service Unavailable",
+        _ => "Error"
+    };
+
+    var errorDescription = statusCode switch {
+        400 => "The request could not be understood or was missing required parameters.",
+        401 => "Authentication is required to access this resource.",
+        403 => "You don't have permission to access this resource.",
+        404 => "The requested page could not be found.",
+        500 => "An internal server error occurred.",
+        502 => "The server received an invalid response from an upstream server.",
+        503 => "The service is temporarily unavailable.",
+        _ => "An unexpected error occurred while processing your request."
+    };
+
+    var gradientColors = statusCode switch {
+        400 => "from-yellow-50 to-orange-100",
+        401 => "from-purple-50 to-indigo-100",
+        403 => "from-red-50 to-pink-100",
+        404 => "from-blue-50 to-indigo-100",
+        500 => "from-red-50 to-orange-100",
+        502 => "from-gray-50 to-slate-100",
+        503 => "from-amber-50 to-yellow-100",
+        _ => "from-gray-50 to-gray-100"
+    };
+
+    var iconColor = statusCode switch {
+        400 => "text-yellow-600",
+        401 => "text-purple-600",
+        403 => "text-red-600",
+        404 => "text-blue-600",
+        500 => "text-red-600",
+        502 => "text-gray-600",
+        503 => "text-amber-600",
+        _ => "text-gray-600"
+    };
 }
 
-<h1>@ViewData["Title"]</h1>
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br @gradientColors px-4 sm:px-6 lg:px-8">
+    <div class="max-w-lg w-full space-y-8 text-center">
+        <!-- Error Icon -->
+        <div class="mb-8">
+            <div class="mx-auto h-32 w-32 @iconColor mb-6">
+                @if (statusCode == 404)
+                {
+                <svg class="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.034 0-3.9.785-5.291 2.067m0 0a7.962 7.962 0 002.291 5.416M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                }
+                else if (statusCode == 401 || statusCode == 403)
+                {
+                <svg class="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                }
+                else if (statusCode >= 500)
+                {
+                <svg class="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.464 0L4.35 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                </svg>
+                }
+                else
+                {
+                <svg class="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                }
+            </div>
+
+            <!-- Status Code -->
+            <div class="text-8xl font-bold text-gray-900 mb-4 animate-pulse">
+                @statusCode
+            </div>
+        </div>
+
+        <!-- Error Content -->
+        <div class="space-y-6">
+            <h1 class="text-3xl font-bold text-gray-900 sm:text-4xl">
+                @errorTitle
+            </h1>
+
+            <p class="text-lg text-gray-600 max-w-lg mx-auto">
+                @errorDescription
+            </p>
+
+            <!-- Development Information -->
+            @if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development" && Model?.Exception != null)
+            {
+            <div class="bg-red-50 border border-red-200 rounded-lg p-6 text-left mt-8">
+                <h3 class="text-red-800 font-semibold mb-3">Development Information:</h3>
+                <div class="text-sm text-red-700 space-y-2">
+                    @if (!string.IsNullOrEmpty(Model.Exception.Message))
+                        {
+                    <p><strong>Exception:</strong> @Model.Exception.Message</p>
+                        }
+                    @if (!string.IsNullOrEmpty(Model.RequestId))
+                        {
+                    <p><strong>Request ID:</strong> @Model.RequestId</p>
+                        }
+                    @if (!string.IsNullOrEmpty(Model.Exception.Source))
+                        {
+                    <p><strong>Source:</strong> @Model.Exception.Source</p>
+                        }
+                    @if (!string.IsNullOrEmpty(Model.Exception.StackTrace))
+                        {
+                    <details class="mt-3">
+                        <summary class="cursor-pointer font-medium">Stack Trace</summary>
+                        <pre class="mt-2 text-xs bg-red-100 p-3 rounded overflow-auto max-h-40">@Model.Exception.StackTrace</pre>
+                    </details>
+                        }
+                </div>
+            </div>
+            }
+
+            <!-- Helpful Actions -->
+            @if (statusCode != 401 && statusCode != 403)
+            {
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mt-8">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">What can you try?</h2>
+                <ul class="text-left space-y-3 text-gray-600">
+                    @if (statusCode == 404)
+                        {
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 text-blue-600 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        Check the URL for typos or spelling errors
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 text-blue-600 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        Use the navigation menu to find what you're looking for
+                    </li>
+                        }
+                        else if (statusCode >= 500)
+                        {
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 text-blue-600 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        Wait a moment and try refreshing the page
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 text-blue-600 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        Clear your browser cache and cookies
+                    </li>
+                        }
+                        else
+                        {
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 text-blue-600 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        Try again in a few moments
+                    </li>
+                        }
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 text-blue-600 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        Contact us if the problem persists
+                    </li>
+                </ul>
+            </div>
+            }
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8">
+                @if (statusCode >= 500)
+                {
+                <button onclick="location.reload()"
+                        class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition-all duration-200 hover:shadow-lg hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                    <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    Try Again
+                </button>
+                }
+
+                <a href="/"
+                   class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition-all duration-200 hover:shadow-lg hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                    <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    Back to Home
+                </a>
+
+                @if (statusCode == 404)
+                {
+                <a href="/Work"
+                   class="w-full sm:w-auto bg-gray-100 hover:bg-gray-200 text-gray-900 font-medium py-3 px-6 rounded-lg transition-all duration-200 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2">
+                    <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                    </svg>
+                    View Portfolio
+                </a>
+                }
+            </div>
+
+            <!-- Search (for 404 errors) -->
+            @if (statusCode == 404)
+            {
+            <div class="mt-8">
+                <form action="/Search" method="get" class="max-w-md mx-auto">
+                    <div class="relative">
+                        <input type="search"
+                               name="q"
+                               placeholder="Search for projects, services..."
+                               class="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                               aria-label="Search">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+ <!-- Popular Links -->
+            <div class="mt-8 text-sm">
+                <p class="text-gray-500 mb-3">Popular pages:</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <a href="/About" class="text-blue-600 hover:text-blue-800 hover:underline">About</a>
+                    <a href="/Services" class="text-blue-600 hover:text-blue-800 hover:underline">Services</a>
+                    <a href="/Contact" class="text-blue-600 hover:text-blue-800 hover:underline">Contact</a>
+                    <a href="/Work?type=VideoProduction" class="text-blue-600 hover:text-blue-800 hover:underline">Video Work</a>
+                </div>
+            </div>
+            }
+
+            <!-- Contact Support (for server errors) -->
+            @if (statusCode >= 500)
+            {
+            <div class="bg-gray-50 rounded-lg p-6 mt-8">
+                <h3 class="text-lg font-semibold text-gray-900 mb-3">Need help?</h3>
+                <p class="text-gray-600 mb-4">
+                    If the problem continues, please let us know. We're here to help!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <a href="/Contact"
+                       class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-blue-600 bg-blue-100 hover:bg-blue-200 transition-colors">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        Contact Support
+                    </a>
+                    <a href="mailto:hello@yoursite.com?subject=Error Report (@statusCode)&body=Error occurred at: @DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss") UTC%0ARequest ID: @(Model?.RequestId ?? "Unknown")"
+                       class="inline-flex items-center justify-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.464 0L4.35 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                        </svg>
+                        Report Issue
+                    </a>
+                </div>
+            </div>
+            }
+
+            <!-- Error Reference -->
+            @if (!string.IsNullOrEmpty(Model?.RequestId))
+            {
+            <div class="text-xs text-gray-400 mt-6">
+                <p>Error Reference: @Model.RequestId</p>
+                <p>Time: @DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss") UTC</p>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Track error for analytics
+        if (typeof gtag !== 'undefined') {
+            gtag('event', 'error_page_view', {
+                'error_code': '@statusCode',
+                'error_type': '@errorTitle',
+                'page_location': window.location.href,
+                'error_id': '@(Model?.RequestId ?? "unknown")'
+            });
+        }
+
+        // Add interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const illustration = document.querySelector('.@iconColor');
+            if (illustration) {
+                illustration.addEventListener('mouseenter', function() {
+                    this.classList.add('animate-bounce');
+                });
+                illustration.addEventListener('mouseleave', function() {
+                    this.classList.remove('animate-bounce');
+                });
+            }
+
+            // Auto-focus search input for 404 errors
+            @if (statusCode == 404)
+            {
+                <text>
+                setTimeout(() => {
+                    const searchInput = document.querySelector('input[name="q"]');
+                    if (searchInput) {
+                        searchInput.focus();
+                    }
+                }, 1000);
+                </text>
+            }
+
+            // Connection status monitoring
+            window.addEventListener('online', function() {
+                showConnectionStatus('Connection restored', 'bg-green-500');
+            });
+
+            window.addEventListener('offline', function() {
+                showConnectionStatus('Connection lost', 'bg-red-500');
+            });
+
+            function showConnectionStatus(message, bgClass) {
+                const status = document.createElement('div');
+                status.className = `fixed top-4 right-4 ${bgClass} text-white px-4 py-2 rounded-lg shadow-lg z-50 transition-all`;
+                status.textContent = message;
+                document.body.appendChild(status);
+
+                setTimeout(() => {
+                    status.style.opacity = '0';
+                    setTimeout(() => status.remove(), 300);
+                }, 3000);
+            }
+        });
+    </script>
+}
